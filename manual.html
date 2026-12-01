@@ -1,0 +1,1763 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FACi · Manual de Rendición de Gastos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   Design System Inelcom — tokens tomados de css/tokens.css
+   del módulo de Rendiciones. Los nombres son los de Figma.
+   ============================================================ */
+:root{
+  /* Neutral */
+  --c-neutral-0:#ffffff; --c-neutral-50:#f8fbfc; --c-neutral-300:#ccdae0;
+  --c-neutral-400:#96acb6; --c-neutral-500:#6b8490; --c-neutral-600:#495d67;
+  --c-neutral-700:#354953; --c-neutral-800:#1f303a; --c-neutral-900:#101e29;
+  /* Corporate (cian primario) */
+  --c-corporate-100:#cefdff; --c-corporate-500:#00bfd6;
+  --c-corporate-800:#126378; --c-corporate-950:#063646;
+  /* Blue support */
+  --c-blue-support-50:#f4fcff; --c-blue-support-200:#c9eefd;
+  --c-blue-support-300:#9be0fc; --c-blue-support-400:#4eafde;
+  --c-blue-support-600:#245a93; --c-blue-support-700:#194573;
+  --c-blue-support-boton:#305781; --c-blue-support-900:#061b37;
+  --c-borde-superficie:#99c6eb; --c-divisor:#e3ebef; --c-tab-inactiva:#d5e7f6;
+  /* Support (violeta) */
+  --c-support-50:#ecefff; --c-support-200:#c2c9ff; --c-support-500:#6c63ff;
+  --c-support-950:#1e1650;
+  /* Warning (ámbar) */
+  --c-warning-100:#fdedc8; --c-warning-400:#f5a623; --c-warning-600:#d3630c;
+  --c-warning-950:#431505;
+  /* Error */
+  --c-error-50:#fef2f2; --c-error-200:#ffc9c9; --c-error-500:#f24b4b;
+  --c-error-700:#bb1a1a; --c-error-950:#460909;
+  /* Success */
+  --c-success-50:#f0fdf4; --c-success-200:#bbf7d0; --c-success-500:#22c55e;
+  --c-success-600:#16a34a; --c-success-800:#166534;
+
+  /* Tipografía */
+  --fuente-familia:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,
+    Helvetica,Arial,sans-serif;
+  --fuente-h2-tam:36px; --fuente-h2-peso:700; --fuente-h2-alto:1.2; --fuente-h2-track:-0.015em;
+  --fuente-h3-tam:24px; --fuente-h3-peso:700; --fuente-h3-alto:1.33; --fuente-h3-track:-0.01em;
+  --fuente-h4-tam:20px; --fuente-h4-peso:700; --fuente-h4-alto:1.4;
+  --fuente-base-tam:16px; --fuente-base-peso:700; --fuente-base-peso-regular:400;
+  --fuente-base-alto:1.5;
+  --fuente-small-tam:14px; --fuente-small-peso:400; --fuente-small-peso-bold:700;
+  --fuente-small-alto:1.43;
+  --fuente-xsmall-tam:12px; --fuente-xsmall-peso:400; --fuente-xsmall-peso-bold:700;
+  --fuente-xsmall-alto:1.33;
+
+  /* Radios */
+  --radio-xs:4px; --radio-sm:6px; --radio-md:8px; --radio-badge:12px;
+  --radio-kpi:12px; --radio-card:24px; --radio-tab:30px; --radio-pill:999px;
+
+  /* Espaciado */
+  --espacio-3:4px; --espacio-6:6px; --espacio-8:8px; --espacio-10:10px;
+  --espacio-12:12px; --espacio-15:15px; --espacio-16:16px; --espacio-24:24px;
+  --espacio-25:25px; --espacio-38:38px; --espacio-48:48px;
+
+  /* Sombras */
+  --sombra-superficie:0 2px 2px 0 rgba(0,0,0,.25);
+  --sombra-boton:0 2px 1px rgba(0,0,0,.25);
+  --borde-ancho:1px;
+
+  /* Superficies y texto */
+  --superficie-card-fondo:var(--c-neutral-0);
+  --superficie-card-borde:var(--c-borde-superficie);
+  --texto-titulo:var(--c-blue-support-700);
+  --texto-dato:var(--c-neutral-900);
+  --texto-cuerpo:var(--c-neutral-700);
+  --texto-apoyo:var(--c-neutral-600);
+  --texto-placeholder:var(--c-neutral-500);
+  --texto-sobre-color:var(--c-neutral-0);
+
+  /* Acento del recorrido activo (lo pisa cada perfil) */
+  --acento:var(--c-corporate-500);
+  --acento-texto:var(--c-corporate-800);
+  --acento-suave:var(--c-corporate-100);
+  --paso:cubic-bezier(.22,1,.36,1);
+}
+/* Cada rol toma una familia completa del DS, no un color suelto */
+body[data-perfil="rendidor"]{
+  --acento:var(--c-blue-support-400); --acento-texto:var(--c-blue-support-600);
+  --acento-suave:var(--c-blue-support-50)}
+body[data-perfil="jefatura"]{
+  --acento:var(--c-warning-400); --acento-texto:var(--c-warning-600);
+  --acento-suave:var(--c-warning-100)}
+body[data-perfil="tesoreria"]{
+  --acento:var(--c-support-500); --acento-texto:var(--c-support-950);
+  --acento-suave:var(--c-support-50)}
+body[data-perfil="auditoria"]{
+  --acento:var(--c-corporate-500); --acento-texto:var(--c-corporate-800);
+  --acento-suave:var(--c-corporate-100)}
+body[data-perfil="mantencion"]{
+  --acento:var(--c-neutral-400); --acento-texto:var(--c-neutral-700);
+  --acento-suave:var(--c-neutral-50)}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; font-family:var(--fuente-familia);
+  font-size:var(--fuente-base-tam); line-height:var(--fuente-base-alto);
+  font-weight:var(--fuente-base-peso-regular);
+  color:var(--texto-cuerpo); background:var(--c-neutral-0);
+  -webkit-font-smoothing:antialiased;
+}
+p{margin:0 0 var(--espacio-16); max-width:62ch}
+strong{font-weight:var(--fuente-base-peso); color:var(--texto-dato)}
+svg.ic{width:1em; height:1em; flex:none; stroke:currentColor; fill:none;
+  stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+
+/* ===================== PORTADA ===================== */
+.portada{display:none}
+body:not([data-perfil]) .portada{display:block}
+body:not([data-perfil]) .lectura{display:none}
+body[data-perfil] .portada{display:none}
+
+/* --- Hero ------------------------------------------------------------- */
+.hero{background:#ebffff; display:flex; justify-content:center; overflow:hidden}
+.hero-caja{
+  max-width:1060px; width:100%; padding:var(--espacio-24);
+  display:flex; align-items:center; gap:var(--espacio-24); position:relative;
+}
+/* Resplandores detrás de la mascota */
+.hero-caja::before,.hero-caja::after{content:""; position:absolute; pointer-events:none}
+.hero-caja::before{
+  width:283px; height:286px; right:-16px; top:-62px;
+  background:radial-gradient(closest-side, rgba(127,223,235,1), rgba(224,248,251,0));
+}
+.hero-caja::after{
+  width:225px; height:242px; right:155px; top:67px;
+  background:radial-gradient(closest-side, rgba(155,224,252,1), rgba(224,248,251,0));
+}
+.hero-texto{flex:1 1 auto; min-width:0; position:relative; z-index:1}
+.hero-marca{
+  font-size:clamp(42px,5.5vw,66px); line-height:1.05; letter-spacing:-.03em;
+  font-weight:800; color:var(--c-corporate-500); margin:0;
+}
+.hero-titulo{
+  font-size:clamp(32px,4.6vw,54px); line-height:1.1; letter-spacing:-.03em;
+  font-weight:700; color:#0a7c94; margin:0;
+}
+.hero-bajada{
+  font-size:clamp(20px,2.4vw,32px); line-height:1.3; font-weight:400;
+  color:var(--c-neutral-600); margin:var(--espacio-12) 0 0;
+}
+.hero-mascota{
+  flex:none; width:260px; height:314px; position:relative; z-index:1; overflow:hidden;
+}
+.hero-mascota img{
+  position:absolute; max-width:none; display:block;
+  width:147.69%; height:122.03%; left:-20.6%; top:-11.02%;
+}
+
+/* --- Secciones del landing -------------------------------------------- */
+.seccion{display:flex; justify-content:center}
+.seccion.tinte{background:var(--c-blue-support-50)}
+.seccion > div{max-width:1060px; width:100%; padding:var(--espacio-48) var(--espacio-24)}
+h2{
+  font-size:clamp(27px,3.4vw,var(--fuente-h2-tam)); line-height:1.2;
+  letter-spacing:-.015em; font-weight:var(--fuente-h2-peso);
+  color:var(--c-blue-support-900); margin:0 0 var(--espacio-8);
+}
+.intro{font-size:var(--fuente-h4-tam); line-height:1.5; color:var(--c-neutral-600);
+  max-width:72ch; margin:0 0 var(--espacio-24)}
+
+/* --- Mapa conceptual --------------------------------------------------- */
+.mapa-caja{overflow-x:auto; padding-bottom:var(--espacio-8)}
+/* Mapa dentro de un capítulo: cabe en la columna de lectura */
+.mapa-paso{margin-top:var(--espacio-24)}
+.mapa-paso .mapa{--min:620px}
+.mapa-paso .nodo{min-height:132px; padding:var(--espacio-12) var(--espacio-10)}
+.mapa-rotulo{
+  font-size:var(--fuente-xsmall-tam); font-weight:var(--fuente-xsmall-peso-bold);
+  letter-spacing:.12em; text-transform:uppercase; color:var(--texto-placeholder);
+  margin:0 0 var(--espacio-8);
+}
+.mapa{display:grid; column-gap:38px; max-width:1012px; min-width:var(--min,860px)}
+.nodo{
+  --ns:var(--c-blue-support-50);
+  background:var(--c-neutral-0); border:var(--borde-ancho) solid #99c6eb;
+  border-radius:var(--radio-kpi); padding:var(--espacio-16) var(--espacio-12);
+  min-height:147px; display:flex; flex-direction:column; align-items:center;
+  justify-content:center; gap:var(--espacio-8); text-align:center; position:relative;
+}
+.nodo .n-ic{
+  width:44px; height:44px; border-radius:var(--radio-pill); background:var(--ns);
+  display:flex; align-items:center; justify-content:center; flex:none;
+  color:var(--nt, var(--c-blue-support-600));
+}
+.nodo .n-ic .ic{width:21px; height:21px}
+.nodo .n-rol{
+  display:flex; align-items:center; justify-content:center; gap:var(--espacio-3);
+  font-size:var(--fuente-xsmall-tam); line-height:1.2; color:var(--c-neutral-500);
+}
+.nodo .n-accion{
+  font-size:var(--fuente-small-tam); font-weight:var(--fuente-small-peso-bold);
+  line-height:1.35; color:var(--c-neutral-900);
+}
+.nodo--ambar{--ns:var(--c-warning-100); --nt:var(--c-warning-600)}
+.nodo--rojo{--ns:var(--c-neutral-0); --nt:var(--c-error-700);
+  background:var(--c-error-50); border-color:var(--c-error-200)}
+.nodo--verde{--ns:var(--c-neutral-0); --nt:var(--c-success-800);
+  background:var(--c-success-50); border-color:var(--c-success-200)}
+.nodo--cian{--ns:var(--c-corporate-100); --nt:var(--c-corporate-800)}
+.nodo--violeta{--ns:var(--c-support-50); --nt:var(--c-support-500)}
+.nodo--gris{--ns:var(--c-neutral-50); --nt:var(--c-neutral-600)}
+/* Conector horizontal, alojado en el gap de la grilla */
+.nodo[data-sigue]::after{
+  content:""; position:absolute; right:-38px; top:50%; width:38px; height:1px;
+  background:var(--c-neutral-400);
+}
+.nodo[data-sigue]::before{
+  content:""; position:absolute; right:-38px; top:50%; transform:translateY(-50%);
+  width:0; height:0; border-top:4px solid transparent; border-bottom:4px solid transparent;
+  border-left:6px solid var(--c-neutral-400); margin-right:-1px;
+}
+/* Conector vertical hacia la tarjeta de devolución */
+.baja{position:relative}
+.baja::after{content:""; position:absolute; left:50%; top:0; bottom:0; width:1px;
+  background:var(--c-neutral-400)}
+.baja::before{
+  content:""; position:absolute; left:50%; bottom:0; transform:translateX(-50%);
+  width:0; height:0; border-left:4px solid transparent; border-right:4px solid transparent;
+  border-top:6px solid var(--c-neutral-400);
+}
+/* Retorno punteado: cruza por abajo y sube al nodo de reenvío.
+   --m es media columna sobre el ancho del tramo que cruza. */
+.retorno{
+  position:relative; margin:0 var(--m,14%);
+  border-left:2px dotted var(--c-neutral-400);
+  border-bottom:2px dotted var(--c-neutral-400);
+  border-bottom-left-radius:var(--radio-md); pointer-events:none;
+}
+.retorno::after{
+  content:""; position:absolute; left:-7px; top:-2px; width:0; height:0;
+  border-left:6px solid transparent; border-right:6px solid transparent;
+  border-bottom:8px solid var(--c-neutral-400);
+}
+/* Variante de arriba: cruza por encima y baja al nodo de destino */
+.retorno--arriba{
+  border-bottom:none; border-bottom-left-radius:0;
+  border-top:2px dotted var(--c-neutral-400); border-top-left-radius:var(--radio-md);
+}
+.retorno--arriba::after{
+  top:auto; bottom:-2px;
+  border-bottom:none; border-top:8px solid var(--c-neutral-400);
+}
+.retorno--arriba .etiqueta{bottom:auto; top:-11px}
+.retorno .etiqueta{
+  position:absolute; bottom:-11px; left:50%; transform:translateX(-50%);
+  background:var(--c-neutral-0); padding:0 var(--espacio-8);
+  font-size:var(--fuente-xsmall-tam); color:var(--c-neutral-500); white-space:nowrap;
+}
+
+/* --- Tarjetas de perfil ------------------------------------------------ */
+.perfiles{display:flex; flex-wrap:wrap; gap:var(--espacio-24)}
+.perfil{
+  --c:var(--c-blue-support-400); --ct:var(--c-blue-support-600); --cs:#e9f8fe;
+  flex:1 1 248px; min-width:248px; text-align:left; cursor:pointer; font:inherit;
+  display:flex; flex-direction:column; align-items:flex-start;
+  background:var(--c-neutral-0); border:var(--borde-ancho) solid #99c6eb;
+  border-radius:var(--radio-card); padding:var(--espacio-24);
+  position:relative; overflow:hidden; box-shadow:var(--sombra-superficie);
+  transition:transform .3s var(--paso), box-shadow .3s var(--paso);
+}
+.perfil::before{content:""; position:absolute; inset:0 0 auto 0; height:4px; background:var(--c)}
+.perfil:hover{transform:translateY(-4px); box-shadow:0 8px 16px -4px rgba(0,0,0,.25)}
+.perfil:focus-visible{outline:3px solid var(--c); outline-offset:3px}
+/* La tarjeta es más alta que el marco de la mascota (215px) para dejarle aire
+   arriba; el robot va pegado abajo y solo se recorta por ahí. */
+.perfil--ancho{flex:1 1 100%; min-height:244px; flex-direction:row; align-items:center;
+  padding-block:0; overflow:hidden}
+.perfil--ancho .p-cuerpo{padding-block:var(--espacio-24)}
+.perfil--ancho .p-cuerpo{flex:1 1 auto; min-width:0}
+.perfil[data-p="jefatura"]{--c:var(--c-warning-400); --ct:var(--c-warning-600); --cs:var(--c-warning-100)}
+.perfil[data-p="tesoreria"]{--c:var(--c-support-500); --ct:var(--c-support-500); --cs:var(--c-support-50)}
+.perfil[data-p="auditoria"]{--c:var(--c-corporate-500); --ct:var(--c-corporate-800); --cs:var(--c-corporate-100)}
+.perfil .p-ic{
+  width:48px; height:48px; border-radius:var(--radio-kpi); background:var(--cs);
+  display:flex; align-items:center; justify-content:center; flex:none;
+}
+.perfil .p-cuerpo{display:block}
+.perfil h3{
+  font-size:var(--fuente-h4-tam); line-height:1.4; font-weight:var(--fuente-h4-peso);
+  color:var(--c-blue-support-700); margin:var(--espacio-16) 0 0;
+}
+.perfil .hace{display:block; font-size:var(--fuente-small-tam); line-height:1.43;
+  color:var(--c-neutral-600); margin:var(--espacio-3) 0 0; max-width:48ch}
+.perfil .ir{
+  display:inline-flex; align-items:center; gap:var(--espacio-8);
+  margin-top:var(--espacio-16); font-size:var(--fuente-small-tam);
+  font-weight:var(--fuente-small-peso-bold); color:var(--ct);
+}
+.perfil .ir img{transition:transform .3s var(--paso)}
+.perfil:hover .ir img{transform:translateX(4px)}
+.perfil .p-mascota{
+  flex:none; width:176px; height:215px; margin-inline-start:var(--espacio-24);
+  position:relative; overflow:hidden; transform:scaleX(-1); align-self:flex-end;
+}
+.perfil .p-mascota img{
+  position:absolute; max-width:none; display:block;
+  width:216.83%; height:177.61%; left:-57.48%; top:-16.7%;
+}
+
+/* ===================== LECTURA ===================== */
+.lectura{display:none}
+body[data-perfil] .lectura{display:block}
+
+.barra{
+  position:sticky; top:0; z-index:30; background:rgba(255,255,255,.92);
+  backdrop-filter:blur(14px);
+  border-bottom:var(--borde-ancho) solid var(--c-divisor);
+}
+.barra-caja{max-width:1180px; margin:0 auto; padding:var(--espacio-12) var(--espacio-24);
+  display:flex; align-items:center; gap:var(--espacio-16)}
+.volver{
+  display:inline-flex; align-items:center; gap:var(--espacio-8); background:none;
+  border:none; font:inherit; font-size:var(--fuente-small-tam);
+  font-weight:var(--fuente-small-peso-bold); color:var(--texto-apoyo); cursor:pointer; padding:0;
+}
+.volver:hover{color:var(--texto-titulo)}
+.barra-rol{
+  display:inline-flex; align-items:center; gap:var(--espacio-8);
+  font-size:var(--fuente-small-tam); font-weight:var(--fuente-small-peso-bold);
+  color:var(--acento-texto); margin-left:auto;
+  background:var(--acento-suave); padding:var(--espacio-6) var(--espacio-12);
+  border-radius:var(--radio-pill); border:var(--borde-ancho) solid var(--acento);
+}
+.barra-rol .ic{font-size:16px}
+.progreso{position:absolute; left:0; bottom:-1px; height:2px; background:var(--acento);
+  width:0; transition:width .18s linear}
+
+.marco{max-width:1180px; margin:0 auto; padding:0 var(--espacio-24);
+  display:grid; grid-template-columns:236px minmax(0,1fr); gap:var(--espacio-48)}
+.indice{position:sticky; top:68px; align-self:start; padding:var(--espacio-48) 0;
+  display:flex; flex-direction:column; gap:2px}
+.indice a{
+  display:flex; gap:var(--espacio-10); align-items:center;
+  padding:var(--espacio-8) var(--espacio-12); border-radius:var(--radio-md);
+  text-decoration:none; color:var(--texto-placeholder);
+  font-size:var(--fuente-small-tam); line-height:1.35;
+}
+.indice a .ic{font-size:17px; opacity:.7}
+.indice-grupo{
+  font-size:var(--fuente-small-tam); font-weight:var(--fuente-small-peso-bold);
+  color:var(--c-blue-support-700); padding:var(--espacio-12) var(--espacio-12) var(--espacio-6);
+}
+.indice-grupo + a{margin-top:0}
+.indice a:hover{background:var(--c-neutral-50); color:var(--texto-titulo)}
+.indice a.activo{
+  background:var(--acento-suave); color:var(--acento-texto);
+  font-weight:var(--fuente-small-peso-bold);
+}
+.indice a.activo .ic{opacity:1}
+.cuerpo{padding:var(--espacio-48) 0 96px; min-width:0}
+
+.cap-cabecera{margin-bottom:var(--espacio-48)}
+.cap-rol{
+  display:inline-flex; align-items:center; gap:var(--espacio-8);
+  font-size:var(--fuente-xsmall-tam); font-weight:var(--fuente-xsmall-peso-bold);
+  letter-spacing:.12em; text-transform:uppercase; color:var(--acento-texto);
+  background:var(--acento-suave); border:var(--borde-ancho) solid var(--acento);
+  padding:var(--espacio-6) var(--espacio-12); border-radius:var(--radio-pill);
+  margin-bottom:var(--espacio-16);
+}
+.cap-cabecera h2{font-size:clamp(30px,4.2vw,44px); margin:0 0 var(--espacio-16);
+  letter-spacing:-.025em}
+.cap-cabecera .promesa{font-size:var(--fuente-h4-tam); line-height:1.5;
+  color:var(--texto-apoyo); max-width:56ch; margin:0}
+
+/* --- Dónde entras --- */
+
+/* --- Pasos --- */
+.pasos{position:relative; padding-left:56px}
+.pasos::before{content:""; position:absolute; left:18px; top:12px; bottom:88px; width:2px;
+  background:linear-gradient(var(--c-borde-superficie), var(--c-borde-superficie) 72%, transparent)}
+.paso{position:relative; margin-bottom:var(--espacio-48); padding-bottom:var(--espacio-12);
+  scroll-margin-top:88px; opacity:0; transform:translateY(16px);
+  transition:opacity .6s var(--paso), transform .6s var(--paso)}
+.paso.visible{opacity:1; transform:none}
+.paso::before{
+  content:""; position:absolute; left:-56px; top:0; width:38px; height:38px;
+  border-radius:var(--radio-kpi); background:var(--acento-suave);
+  border:2px solid var(--c-neutral-0);
+  box-shadow:0 0 0 1px var(--acento);
+}
+.paso .marca{position:absolute; left:-56px; top:0; width:38px; height:38px; display:flex;
+  align-items:center; justify-content:center; font-size:19px; color:var(--acento-texto)}
+.paso h3{
+  font-size:var(--fuente-h3-tam); line-height:var(--fuente-h3-alto);
+  letter-spacing:var(--fuente-h3-track); font-weight:var(--fuente-h3-peso);
+  color:var(--texto-titulo); margin:2px 0 var(--espacio-12);
+}
+.paso .orden{
+  font-size:var(--fuente-xsmall-tam); font-weight:var(--fuente-xsmall-peso-bold);
+  letter-spacing:.12em; text-transform:uppercase; color:var(--texto-placeholder);
+}
+
+figure{margin:var(--espacio-24) 0 0; position:relative}
+figure img{display:block; width:100%; height:auto}
+figcaption{
+  font-size:var(--fuente-xsmall-tam); line-height:var(--fuente-xsmall-alto);
+  color:var(--texto-placeholder); margin-top:var(--espacio-10);
+  display:flex; gap:var(--espacio-8); align-items:flex-start;
+}
+figcaption .ic{font-size:15px; margin-top:1px; color:var(--acento-texto)}
+/* --- Encuadre de capturas -------------------------------------------------
+   `.toma` recorta con la proporción de la imagen (la fija el JS al cargarla).
+   `.marcoimg` se acerca a --x/--y con el factor --z, acotado para que la
+   imagen nunca deje borde vacío dentro del marco. */
+.toma{
+  position:relative; overflow:hidden; border-radius:var(--radio-kpi);
+  border:var(--borde-ancho) solid var(--superficie-card-borde);
+  box-shadow:var(--sombra-superficie); background:var(--c-neutral-50);
+}
+.marcoimg{
+  --tx:clamp(calc((1 - var(--z,1)) * 100%), calc((0.5 - var(--x,.5) * var(--z,1)) * 100%), 0%);
+  --ty:clamp(calc((1 - var(--z,1)) * 100%), calc((0.5 - var(--y,.5) * var(--z,1)) * 100%), 0%);
+  position:relative; transform-origin:0 0;
+  transform:translate(var(--tx), var(--ty)) scale(var(--z,1));
+}
+.hot{
+  position:absolute; left:calc(var(--x) * 100%); top:calc(var(--y) * 100%);
+  width:calc(var(--w,.09) * 100%); height:calc(var(--h,.07) * 100%);
+  transform:translate(-50%,-50%); border-radius:calc(var(--radio-md) / var(--z,1));
+  pointer-events:none;
+  box-shadow:0 0 0 2px var(--c-corporate-500), 0 0 0 9999px rgba(6,27,55,.3);
+  animation:latido 2.4s ease-in-out infinite}
+@keyframes latido{
+  0%,100%{box-shadow:0 0 0 2px var(--c-corporate-500), 0 0 0 9999px rgba(6,27,55,.3)}
+  50%{box-shadow:0 0 0 6px rgba(0,191,214,.45), 0 0 0 9999px rgba(6,27,55,.36)}
+}
+.hot--suave{box-shadow:0 0 0 calc(2px / var(--z,1)) var(--c-corporate-500) !important; animation:none}
+.puntero{
+  position:absolute; left:calc(var(--x) * 100%); top:calc(var(--y) * 100%);
+  width:calc(22px / var(--z,1)); height:calc(22px / var(--z,1));
+  pointer-events:none; animation:llegar 2.8s ease-in-out infinite;
+}
+.puntero svg{width:100%; height:100%}
+@keyframes llegar{
+  0%{transform:translate(28px,28px); opacity:0}
+  22%{opacity:1}
+  55%,100%{transform:translate(-2px,-2px); opacity:1}
+  62%{transform:translate(-2px,-2px) scale(.84)}
+}
+.puntero svg{filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+.falta{
+  border:1.5px dashed var(--c-warning-400); background:var(--c-warning-100);
+  border-radius:var(--radio-kpi); padding:var(--espacio-24);
+  margin:var(--espacio-24) 0 0; display:flex; gap:var(--espacio-12); align-items:flex-start;
+}
+.falta .ic{font-size:21px; color:var(--c-warning-600); margin-top:1px}
+.falta b{display:block; font-size:var(--fuente-small-tam);
+  font-weight:var(--fuente-small-peso-bold); color:var(--c-warning-950); margin-bottom:2px}
+.falta span{font-size:var(--fuente-small-tam); color:var(--texto-cuerpo)}
+
+/* --- Avisos --- */
+.clave{
+  display:flex; gap:var(--espacio-12); background:var(--acento-suave);
+  border:var(--borde-ancho) solid var(--acento); border-radius:var(--radio-kpi);
+  padding:var(--espacio-16); margin:var(--espacio-24) 0 0;
+}
+.clave .ic{font-size:20px; color:var(--acento-texto); margin-top:2px}
+.clave p{margin:0; font-size:var(--fuente-small-tam);
+  line-height:var(--fuente-small-alto); max-width:none}
+.alerta{background:var(--c-warning-100); border-color:var(--c-warning-400)}
+.alerta .ic{color:var(--c-warning-600)}
+.alerta strong{color:var(--c-warning-950)}
+
+/* --- Campos --- */
+.campos{
+  list-style:none; padding:0; margin:var(--espacio-24) 0 0; display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(252px,1fr)); gap:var(--borde-ancho);
+  background:var(--c-divisor);
+  border:var(--borde-ancho) solid var(--superficie-card-borde);
+  border-radius:var(--radio-kpi); overflow:hidden;
+}
+.campos--tres{grid-template-columns:repeat(3,minmax(0,1fr))}
+.campos--dos{grid-template-columns:repeat(2,minmax(0,1fr))}
+.campos li{background:var(--superficie-card-fondo); padding:var(--espacio-15) var(--espacio-16)}
+.campos b{display:block; font-size:var(--fuente-small-tam);
+  font-weight:var(--fuente-small-peso-bold); color:var(--texto-dato); margin-bottom:2px}
+.campos span{font-size:var(--fuente-xsmall-tam); line-height:1.45; color:var(--texto-apoyo)}
+
+/* --- Separador de tramo: un segundo recorrido dentro del mismo capítulo --- */
+.tramo{margin:0 0 var(--espacio-38); padding-top:var(--espacio-8)}
+.tramo h3{
+  font-size:var(--fuente-h3-tam); line-height:var(--fuente-h3-alto);
+  letter-spacing:var(--fuente-h3-track); font-weight:var(--fuente-h3-peso);
+  color:var(--texto-titulo); margin:0 0 var(--espacio-12);
+}
+.tramo p{color:var(--texto-apoyo); margin:0}
+
+/* --- Nota junto a un botón recortado de la interfaz --- */
+.boton-nota{
+  display:flex; align-items:center; gap:var(--espacio-24);
+  margin:var(--espacio-24) 0 var(--espacio-16);
+}
+.boton-img{
+  flex:none; width:159px; height:auto; display:block;
+  border-radius:var(--radio-md); border:var(--borde-ancho) solid var(--superficie-card-borde);
+}
+.boton-nota p{margin:0}
+
+/* --- Flujo de estados: la ruta que sigue la rendición, dentro de un paso --- */
+.flujo{margin-top:var(--espacio-24)}
+.flujo-t{
+  font-size:var(--fuente-base-tam); font-weight:var(--fuente-base-peso); line-height:1.5;
+  color:var(--c-neutral-700); margin:0 0 var(--espacio-12);
+}
+.flujo-caja{
+  display:flex; align-items:stretch; background:var(--c-blue-support-50);
+  border:var(--borde-ancho) solid var(--c-borde-superficie);
+  border-radius:var(--radio-kpi); padding:var(--espacio-8);
+}
+.flujo-p{
+  flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center;
+  justify-content:flex-start; gap:var(--espacio-8); text-align:center;
+  padding:var(--espacio-12) var(--espacio-10);
+}
+.flujo-p em{
+  font-style:normal; font-size:var(--fuente-xsmall-tam); line-height:1.5;
+  color:var(--c-neutral-700);
+}
+.flujo-f{
+  flex:none; align-self:center; width:24px; height:24px; color:var(--c-blue-support-400);
+}
+/* Dos desenlaces posibles tras un mismo estado */
+.flujo-rama{
+  flex:1 1 0; min-width:0; display:flex; flex-direction:column;
+  justify-content:center; gap:var(--espacio-8);
+}
+.flujo-rama .flujo-p{padding-block:var(--espacio-8)}
+
+/* --- Etiquetas de acción: el nombre del botón, en su color --- */
+.et-guardar{color:var(--c-blue-support-700)}
+.et-enviar{color:var(--c-success-600)}
+
+/* --- Cierre --- */
+.cierre{
+  background:var(--c-blue-support-900); color:var(--texto-sobre-color);
+  border-radius:var(--radio-card); padding:var(--espacio-48) var(--espacio-48);
+  background-image:radial-gradient(600px 280px at 88% 0%, rgba(0,191,214,.22), transparent 62%);
+}
+.cierre .rotulo{color:var(--c-corporate-500); margin-bottom:var(--espacio-10)}
+.cierre h3{
+  font-size:var(--fuente-h3-tam); line-height:var(--fuente-h3-alto);
+  letter-spacing:var(--fuente-h3-track); font-weight:var(--fuente-h3-peso);
+  color:var(--texto-sobre-color); margin:0 0 var(--espacio-12);
+}
+.cierre p{color:var(--c-blue-support-400); font-size:var(--fuente-small-tam);
+  line-height:1.6; margin:0; max-width:58ch}
+.cierre p + p{margin-top:var(--espacio-12)}
+.cierre strong{color:var(--texto-sobre-color)}
+/* Variante clara con mascota: cierre de contacto */
+.cierre--ayuda{
+  display:flex; align-items:center; justify-content:space-between; gap:var(--espacio-24);
+  overflow:hidden; color:var(--c-neutral-700);
+  border-radius:var(--radio-card); padding:var(--espacio-24) var(--espacio-38);
+  background:
+    radial-gradient(260px 120px at 88% 0%, rgba(0,191,214,.22), transparent 62%),
+    linear-gradient(90deg, var(--c-blue-support-300) 0%, var(--c-blue-support-200) 100%);
+}
+.cierre--ayuda h3{color:var(--c-blue-support-700); margin-bottom:var(--espacio-12)}
+.cierre--ayuda p{color:var(--c-neutral-700); font-size:var(--fuente-h4-tam); line-height:1.25}
+.cierre--ayuda strong{color:var(--c-neutral-700)}
+.cierre-robot{width:169px; height:142px; flex:none; display:block}
+.cierre--fin p{font-size:var(--fuente-base-tam); line-height:1.6; max-width:52ch}
+.cierre--fin .salto{margin-top:var(--espacio-16)}
+.salto{
+  display:inline-flex; align-items:center; gap:var(--espacio-8);
+  margin-top:var(--espacio-24); background:var(--c-neutral-0);
+  color:var(--c-blue-support-700); border:none; border-radius:var(--radio-md);
+  padding:var(--espacio-10) var(--espacio-24); font:inherit;
+  font-size:var(--fuente-small-tam); font-weight:var(--fuente-small-peso-bold);
+  cursor:pointer; box-shadow:var(--sombra-boton);
+  transition:transform .3s var(--paso), filter .2s;
+}
+.salto:hover{transform:translateX(4px); filter:brightness(.97)}
+
+/* --- Badges de estado: los mismos del producto --- */
+.est{
+  display:inline-flex; align-items:center; gap:var(--espacio-6);
+  height:var(--alto-badge-estado,22px); padding:0 var(--espacio-10);
+  border-radius:var(--radio-badge); font-size:var(--fuente-xsmall-tam);
+  font-weight:var(--fuente-xsmall-peso-bold); white-space:nowrap;
+  border:var(--borde-ancho) solid var(--eb); background:var(--ef); color:var(--et);
+}
+.s-borrador{--ef:var(--c-neutral-0); --eb:var(--c-neutral-300); --et:var(--c-neutral-700)}
+.s-jefatura{--ef:var(--c-warning-100); --eb:var(--c-warning-400); --et:var(--c-warning-950)}
+.s-tesoreria{--ef:var(--c-support-200); --eb:var(--c-support-500); --et:var(--c-support-950)}
+.s-pagado{--ef:var(--c-success-200); --eb:var(--c-success-500); --et:var(--c-success-800)}
+.s-rechazo{--ef:var(--c-error-200); --eb:var(--c-error-500); --et:var(--c-error-950)}
+.s-revision{--ef:var(--c-corporate-100); --eb:var(--c-corporate-500); --et:var(--c-corporate-800)}
+
+/* ===================== MANTENCIÓN ===================== */
+table{border-collapse:collapse; width:100%; font-size:var(--fuente-small-tam); min-width:560px}
+.tabla-caja{overflow-x:auto; border:var(--borde-ancho) solid var(--superficie-card-borde);
+  border-radius:var(--radio-kpi); margin:var(--espacio-24) 0;
+  background:var(--superficie-card-fondo)}
+th{
+  text-align:left; padding:var(--espacio-12) var(--espacio-16);
+  background:var(--c-neutral-50); color:var(--texto-apoyo);
+  font-size:var(--fuente-xsmall-tam); text-transform:uppercase; letter-spacing:.07em;
+  font-weight:var(--fuente-xsmall-peso-bold);
+  border-bottom:var(--borde-ancho) solid var(--c-divisor); white-space:nowrap;
+}
+td{padding:var(--espacio-12) var(--espacio-16);
+  border-bottom:var(--borde-ancho) solid var(--c-divisor); vertical-align:top}
+tr:last-child td{border-bottom:none}
+code{font-size:var(--fuente-xsmall-tam); background:var(--c-neutral-50);
+  padding:2px var(--espacio-6); border-radius:var(--radio-xs); color:var(--texto-dato);
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+
+.ajuste-aviso{
+  position:fixed; right:var(--espacio-24); bottom:var(--espacio-24); z-index:50;
+  background:var(--c-blue-support-900); color:var(--texto-sobre-color);
+  font-size:var(--fuente-small-tam); padding:var(--espacio-16);
+  border-radius:var(--radio-kpi); max-width:300px;
+  box-shadow:var(--sombra-superficie); display:none; line-height:1.5;
+}
+body.ajustando .ajuste-aviso{display:block}
+body.ajustando .toma{outline:2px solid var(--c-corporate-500); cursor:crosshair}
+body.ajustando .hot{animation:none; box-shadow:0 0 0 2px var(--c-error-500)}
+
+/* Bajo este ancho la mascota le quitaría el espacio al texto de la tarjeta */
+@media (max-width:720px){
+  .campos--tres,.campos--dos{grid-template-columns:1fr}
+  .boton-nota{flex-direction:column; align-items:flex-start; gap:var(--espacio-12)}
+  .flujo-caja{flex-direction:column; align-items:stretch}
+  .flujo-f{transform:rotate(90deg)}
+  .cierre--ayuda{flex-direction:column; align-items:flex-start; text-align:left}
+  .cierre-robot{align-self:center}
+  .perfil .p-mascota{display:none}
+  .perfil--ancho{padding-block:var(--espacio-24)}
+  .hero-caja{flex-direction:column; align-items:flex-start}
+  .hero-mascota{width:200px; height:242px; align-self:center}
+  .hero-caja::before,.hero-caja::after{display:none}
+}
+@media (max-width:900px){
+  .campos--tres{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .marco{grid-template-columns:1fr; gap:0; padding:0 var(--espacio-16)}
+  .indice{position:static; padding:var(--espacio-24) 0 0; flex-direction:row;
+    flex-wrap:wrap; gap:var(--espacio-6)}
+  .indice-grupo{flex:1 0 100%; padding:var(--espacio-12) 0 0; margin:0}
+  .cuerpo{padding:var(--espacio-24) 0 var(--espacio-48)}
+  .pasos{padding-left:0}
+  .pasos::before{display:none}
+  .paso::before{display:none}
+  .paso .marca{position:static; display:inline-flex; margin-bottom:var(--espacio-12)}
+  .hero{padding:var(--espacio-24) var(--espacio-16)}
+  .hero-caja{padding-block:var(--espacio-48)}
+  .franja{padding:var(--espacio-48) var(--espacio-16)}
+  .franja.gris > div{padding:0 var(--espacio-16)}
+  .cierre{padding:var(--espacio-24)}
+  .barra-caja{padding:var(--espacio-12) var(--espacio-16)}
+}
+@media (prefers-reduced-motion:reduce){
+  .paso{opacity:1; transform:none; transition:none}
+  .hot,.puntero{animation:none}
+}
+@media print{
+  .barra,.indice,.ajuste-aviso,.volver{display:none}
+  .marco{grid-template-columns:1fr; padding:0}
+  body{background:var(--c-neutral-0)}
+  .paso{opacity:1; transform:none; break-inside:avoid}
+  .hot,.puntero{animation:none}
+  .cierre{background:var(--c-neutral-0); color:var(--texto-cuerpo);
+    border:var(--borde-ancho) solid var(--superficie-card-borde)}
+  .cierre p,.cierre h3{color:var(--texto-cuerpo)}
+  .cierre .rotulo{color:var(--texto-placeholder)}
+}
+</style>
+
+</head>
+<body>
+
+<!-- ============ Íconos ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-rendidor" viewBox="0 0 24 24"><path d="M12 15V3m0 0 4 4m-4-4L8 7"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="i-jefatura" viewBox="0 0 24 24"><path d="M4 7h10M4 12h7M4 17h10"/><path d="m16 15 2.2 2.2L22 13"/></symbol>
+  <symbol id="i-tesoreria" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 10v4M18 10v4"/></symbol>
+  <symbol id="i-auditoria" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/><path d="M8.6 11.2 10.4 13l3.6-3.6"/></symbol>
+  <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h13m0 0-5-5m5 5-5 5"/></symbol>
+  <symbol id="i-volver" viewBox="0 0 24 24"><path d="M19 12H6m0 0 5-5m-5 5 5 5"/></symbol>
+  <symbol id="i-calendario" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M12 14v4m-2-2h4"/></symbol>
+  <symbol id="i-recibo" viewBox="0 0 24 24"><path d="M5 3.5h14v17l-2.3-1.6-2.4 1.6-2.3-1.6-2.4 1.6L7.3 19 5 20.5z"/><path d="M9 8h6M9 12h6"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><path d="M18 7.5 9.4 16a3.2 3.2 0 0 1-4.5-4.5l8.9-8.8a2.1 2.1 0 1 1 3 3l-8.6 8.6a1 1 0 0 1-1.5-1.5l7.9-7.8"/></symbol>
+  <symbol id="i-enviar" viewBox="0 0 24 24"><path d="m21 3-9.5 9.5M21 3l-6.5 18-3.9-8.2L2.5 9z"/></symbol>
+  <symbol id="i-lista" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 9h18M7.5 13h9M7.5 16h5"/></symbol>
+  <symbol id="i-desplegar" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="m8.4 12.2 2.4 2.4 4.8-4.8"/></symbol>
+  <symbol id="i-no" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="m9.2 9.2 5.6 5.6m0-5.6-5.6 5.6"/></symbol>
+  <symbol id="i-aviso" viewBox="0 0 24 24"><path d="M12 3.8 21 19.5H3z"/><path d="M12 10v4m0 2.5v.2"/></symbol>
+  <symbol id="i-clave" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 11v5m0-8.2v.2"/></symbol>
+  <symbol id="i-pago" viewBox="0 0 24 24"><path d="M3.5 8.5h17v10a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path d="M3.5 8.5 7 3.5h10l3.5 5"/><path d="M9.5 13h5"/></symbol>
+  <symbol id="i-devolver" viewBox="0 0 24 24"><path d="M4 9h11a5 5 0 0 1 0 10H8"/><path d="m4 9 4-4M4 9l4 4"/></symbol>
+  <symbol id="i-personas" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.4"/><path d="M3 20c0-3.3 2.7-5.4 6-5.4s6 2.1 6 5.4"/><path d="M16.5 5.2a3.4 3.4 0 0 1 0 6.6M18 14.9c2.1.6 3.5 2.4 3.5 5.1"/></symbol>
+  <symbol id="i-deshacer" viewBox="0 0 24 24"><path d="M3.5 7.5v5h5"/><path d="M4.2 12.5a8 8 0 1 0 2-5.6"/></symbol>
+  <symbol id="i-herramienta" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 1 5.3 5.1l-8 8a2.3 2.3 0 0 1-3.3-3.3l8-8"/><path d="M4 20l3-3"/></symbol>
+  <symbol id="i-imagen" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="8.5" cy="10" r="1.6"/><path d="m4 17 5-4.5 4 3.5 3-2.5 4 3.5"/></symbol>
+</svg>
+
+<!-- ============ PORTADA ============ -->
+<div class="portada">
+  <section class="hero">
+    <div class="hero-caja">
+      <div class="hero-texto">
+        <p class="hero-marca">FACI</p>
+        <p class="hero-titulo">Rinde y gestiona tus gastos</p>
+        <p class="hero-bajada">Manual de Usuario</p>
+      </div>
+      <div class="hero-mascota">
+        <img src="img/figma/hero-robot.png" alt="" width="260" height="314">
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div>
+      <h2>Ciclo de vida de una rendición</h2>
+      <p class="intro">Reúne los gastos de una persona en un mes. Se crea una por mes y
+      avanza de etapa en etapa hasta pagarse.</p>
+
+      <div class="mapa-caja">
+        <div class="mapa" style="grid-template-columns:repeat(5,minmax(150px,1fr));
+                                  grid-template-rows:auto 46px auto 46px">
+          <!-- camino principal -->
+          <div class="nodo" data-sigue style="grid-area:1/1">
+            <span class="n-ic"><img src="img/figma/nodo-crea.svg" alt="" width="21" height="21"></span>
+            <span class="n-rol"><img src="img/figma/rol-usuario.svg" alt="" width="15" height="15">Rendidor</span>
+            <span class="n-accion">Crea la rendición del mes</span>
+          </div>
+          <div class="nodo" data-sigue style="grid-area:1/2">
+            <span class="n-ic"><img src="img/figma/nodo-carga.svg" alt="" width="21" height="21"></span>
+            <span class="n-rol"><img src="img/figma/rol-usuario.svg" alt="" width="15" height="15">Rendidor</span>
+            <span class="n-accion">Carga sus gastos</span>
+          </div>
+          <div class="nodo" data-sigue style="grid-area:1/3">
+            <span class="n-ic"><img src="img/figma/nodo-envia.svg" alt="" width="21" height="21"></span>
+            <span class="n-rol"><img src="img/figma/rol-usuario.svg" alt="" width="15" height="15">Rendidor</span>
+            <span class="n-accion">Envía la rendición</span>
+          </div>
+          <div class="nodo nodo--ambar" data-sigue style="grid-area:1/4">
+            <span class="n-ic"><img src="img/figma/nodo-aprueba.svg" alt="" width="21" height="21"></span>
+            <span class="n-rol"><img src="img/figma/rol-usuario.svg" alt="" width="15" height="15">Jefatura</span>
+            <span class="n-accion">Aprueba gasto por gasto</span>
+          </div>
+          <div class="nodo nodo--verde" style="grid-area:1/5">
+            <span class="n-ic"><img src="img/figma/nodo-paga.svg" alt="" width="21" height="21"></span>
+            <span class="n-rol"><img src="img/figma/rol-usuario.svg" alt="" width="15" height="15">Tesorería</span>
+            <span class="n-accion">Verifica y paga</span>
+          </div>
+          <!-- bajadas a las devoluciones -->
+          <div class="baja" style="grid-area:2/4"></div>
+          <div class="baja" style="grid-area:2/5"></div>
+          <!-- devoluciones -->
+          <div class="nodo nodo--rojo" style="grid-area:3/4">
+            <span class="n-ic"><img src="img/figma/nodo-devuelve.svg" alt="" width="21" height="21"></span>
+            <span class="n-rol"><img src="img/figma/rol-usuario.svg" alt="" width="15" height="15">Jefatura</span>
+            <span class="n-accion">Devuelve para corregir</span>
+          </div>
+          <div class="nodo nodo--rojo" style="grid-area:3/5">
+            <span class="n-ic"><img src="img/figma/nodo-devuelve.svg" alt="" width="21" height="21"></span>
+            <span class="n-rol"><img src="img/figma/rol-usuario.svg" alt="" width="15" height="15">Tesorería</span>
+            <span class="n-accion">Devuelve para corregir</span>
+          </div>
+          <!-- retorno punteado hacia el reenvío -->
+          <div class="retorno" style="grid-area:2/3/5/6">
+            <span class="etiqueta">corriges y reenvías</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion tinte">
+    <div>
+      <h2>Manuales según tu usuario</h2>
+      <p class="intro">Selecciona el manual que corresponda a tus necesidades en la plataforma</p>
+
+      <div class="perfiles">
+        <button class="perfil perfil--ancho" data-p="rendidor" type="button">
+          <span class="p-cuerpo">
+            <span class="p-ic"><img src="img/figma/perfil-rendidor.svg" alt="" width="24" height="23"></span>
+            <h3>Rendidor</h3>
+            <span class="hace">Cargas tus gastos del mes y los envías a aprobación.</span>
+            <span class="ir">Ver mi manual
+              <img src="img/figma/flecha-rendidor.svg" alt="" width="14" height="14"></span>
+          </span>
+          <span class="p-mascota">
+            <img src="img/figma/inelpapu-pensador.png" alt="" width="176" height="215">
+          </span>
+        </button>
+      </div>
+
+      <div class="perfiles" style="margin-top:var(--espacio-24)">
+        <button class="perfil" data-p="jefatura" type="button">
+          <span class="p-ic"><img src="img/figma/perfil-jefatura.svg" alt="" width="24" height="24"></span>
+          <h3>Jefatura</h3>
+          <span class="hace">Gestiona, aprueba o rechaza los gastos enviados por tu equipo.</span>
+          <span class="ir">Ver mi manual
+            <img src="img/figma/flecha-jefatura.svg" alt="" width="14" height="14"></span>
+        </button>
+        <button class="perfil" data-p="tesoreria" type="button">
+          <span class="p-ic"><img src="img/figma/perfil-tesoreria.svg" alt="" width="24" height="24"></span>
+          <h3>Tesorería</h3>
+          <span class="hace">Verificas los datos de pago y cierras el ciclo.</span>
+          <span class="ir">Ver mi manual
+            <img src="img/figma/flecha-tesoreria.svg" alt="" width="14" height="14"></span>
+        </button>
+        <button class="perfil" data-p="auditoria" type="button">
+          <span class="p-ic"><img src="img/figma/perfil-auditoria.svg" alt="" width="24" height="24"></span>
+          <h3>Auditoría</h3>
+          <span class="hace">Gestiona rendiciones cerradas por Tesorería y solicita revisión</span>
+          <span class="ir">Ver mi manual
+            <img src="img/figma/flecha-auditoria.svg" alt="" width="14" height="14"></span>
+        </button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ LECTURA ============ -->
+<div class="lectura">
+  <div class="barra">
+    <div class="barra-caja">
+      <button class="volver" type="button" id="btn-volver">
+        <svg class="ic"><use href="#i-volver"/></svg> Todos los perfiles</button>
+      <span class="barra-rol" id="barra-rol"></span>
+    </div>
+    <div class="progreso" id="progreso"></div>
+  </div>
+
+  <div class="marco">
+    <nav class="indice" id="indice" aria-label="Pasos de este recorrido"></nav>
+    <main class="cuerpo">
+
+      <!-- ====== RENDIDOR ====== -->
+      <article class="capitulo" id="m-rendidor" hidden>
+        <header class="cap-cabecera">
+          <span class="cap-rol"><svg class="ic"><use href="#i-rendidor"/></svg> Rendidor</span>
+          <h2>Cómo rendir tus gastos del mes</h2>
+          <p class="promesa">Juntas en un solo lugar lo que gastaste, le adjuntas los
+          comprobantes y lo envías. Desde ahí el sistema avisa a quien corresponda.</p>
+        </header>
+
+        <div class="pasos">
+          <section class="paso" data-ic="i-lista" data-nav="Tu bandeja">
+            <span class="marca"><svg class="ic"><use href="#i-lista"/></svg></span>
+            <div class="orden">Paso 1</div>
+            <h3>Reconocer tu bandeja</h3>
+            <p>Tu bandeja trae una fila por mes. Mira la píldora de color de la derecha: ahí
+            dice en manos de quién está tu rendición en este momento.</p>
+            <figure data-captura="Bandeja Mis Rendiciones con una fila por mes y su estado" data-real>
+              <div class="toma"><div class="marcoimg" style="--x:0.855;--y:0.509">
+                <img src="img/r1-bandeja.png" alt="Bandeja Mis Rendiciones con una fila por mes y su estado">
+                <span class="hot" style="--w:0.15;--h:0.075"></span>
+                <span class="puntero" style="--x:0.964;--y:0.549"><svg width="22" height="22" viewBox="0 0 20 20"><path d="M3 2l12 6.5-5.2 1.2L7.6 15z" fill="#fff" stroke="#0d1b2a" stroke-width="1.3" stroke-linejoin="round"/></svg></span>
+              </div></div>
+            </figure>
+            <div class="flujo">
+              <p class="flujo-t">Flujo de tu rendición</p>
+              <div class="flujo-caja">
+                <div class="flujo-p">
+                  <span class="est s-borrador">Borrador</span>
+                  <em>En este estado hasta que envíes a tu Jefatura</em>
+                </div>
+                <svg class="ic flujo-f"><use href="#i-flecha"/></svg>
+                <div class="flujo-p">
+                  <span class="est s-jefatura">Pendiente Jefatura</span>
+                  <em>Si tu jefatura aprueba tus gastos, pasa a tesorería</em>
+                </div>
+                <svg class="ic flujo-f"><use href="#i-flecha"/></svg>
+                <div class="flujo-p">
+                  <span class="est s-tesoreria">Pendiente Tesorería</span>
+                  <em>Si tu tesorería aprueba tu rendición, gestionará el pago</em>
+                </div>
+                <svg class="ic flujo-f"><use href="#i-flecha"/></svg>
+                <div class="flujo-p">
+                  <span class="est s-pagado">Pagado</span>
+                  <em>Rendición lista</em>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="paso" data-ic="i-calendario" data-nav="Crear el mes">
+            <span class="marca"><svg class="ic"><use href="#i-calendario"/></svg></span>
+            <div class="orden">Paso 2</div>
+            <h3>Crear la rendición del mes</h3>
+            <p>Elige el mes en la tarjeta de arriba y presiona <strong>Crear nueva Rendición</strong>.
+            Nace vacía, en <span class="est s-borrador">Borrador</span>, y solo la ves tú.</p>
+            <figure data-captura="Tarjeta «Ingresar nueva Rendición» con el selector de mes" data-real>
+              <div class="toma"><div class="marcoimg">
+                <img src="img/r2-crear.png" alt="Tarjeta Ingresar nueva Rendición con el selector de mes y el botón Crear nueva Rendición">
+                <span class="puntero" style="--x:0.50;--y:0.81"><svg width="22" height="22" viewBox="0 0 20 20"><path d="M3 2l12 6.5-5.2 1.2L7.6 15z" fill="#fff" stroke="#0d1b2a" stroke-width="1.3" stroke-linejoin="round"/></svg></span>
+              </div></div>
+            </figure>
+            <div class="clave">
+              <svg class="ic"><use href="#i-clave"/></svg>
+              <p>Una rendición por mes. Si intentas crear otra del mismo período, el sistema
+              te lleva a la que ya existe.</p>
+            </div>
+          </section>
+
+          <section class="paso" data-ic="i-recibo" data-nav="Cargar gastos">
+            <span class="marca"><svg class="ic"><use href="#i-recibo"/></svg></span>
+            <div class="orden">Paso 3</div>
+            <h3>Cargar cada gasto</h3>
+            <p>Desde el menú de tres puntos entra a <strong>Editar rendición</strong>. Cada
+            gasto es un bloque:</p>
+            <figure data-captura="Menú de tres puntos de una fila, con «Editar rendición»" data-real>
+              <div class="toma"><div class="marcoimg">
+                <img src="img/r3-menu.png" alt="Fila de rendición con el menú de tres puntos abierto en Ver detalles y Editar rendición">
+                <span class="puntero" style="--x:0.962;--y:0.852"><svg width="22" height="22" viewBox="0 0 20 20"><path d="M3 2l12 6.5-5.2 1.2L7.6 15z" fill="#fff" stroke="#0d1b2a" stroke-width="1.3" stroke-linejoin="round"/></svg></span>
+              </div></div>
+            </figure>
+            <div class="boton-nota" data-captura="Botón «Agregar Gasto», recortado del formulario" data-real>
+              <img src="img/r3-agregar.png" alt="Botón Agregar Gasto" class="boton-img">
+              <p>Presiona <strong>Agregar Gasto</strong> para abrir un bloque nuevo. El total de
+              arriba se actualiza solo.</p>
+            </div>
+            <p>Completa estos datos en cada bloque de gasto:</p>
+            <ul class="campos campos--tres">
+              <li><b>Proveedor</b><span>Escribe para buscarlo. Si no existe, se crea ahí mismo. El RUT se completa solo.</span></li>
+              <li><b>Documento</b><span>Boleta, factura u otro, y su número.</span></li>
+              <li><b>Categoría</b><span>El tipo de gasto.</span></li>
+              <li><b>Centros de costo</b><span>Puedes asignar más de uno.</span></li>
+              <li><b>Fecha de compra</b><span>La del comprobante.</span></li>
+              <li><b>Producto</b><span>Qué compraste, en pocas palabras.</span></li>
+              <li><b>Moneda y monto</b><span>CLP, USD, EUR o UF.</span></li>
+              <li><b>Comprobante</b><span>PDF, JPG o PNG, hasta 10 MB.</span></li>
+            </ul>
+          </section>
+
+          <section class="paso" data-ic="i-enviar" data-nav="Enviar">
+            <span class="marca"><svg class="ic"><use href="#i-enviar"/></svg></span>
+            <div class="orden">Paso 4</div>
+            <h3>Guardar o enviar</h3>
+            <figure data-captura="Formulario de un gasto, con los botones Guardar y Enviar" data-real>
+              <div class="toma"><div class="marcoimg">
+                <img src="img/r4-formulario.png" alt="Formulario Gasto Nº 1 con sus campos y los botones Guardar como Borrador y Enviar Rendición">
+                <span class="puntero" style="--x:0.266;--y:0.95"><svg width="22" height="22" viewBox="0 0 20 20"><path d="M3 2l12 6.5-5.2 1.2L7.6 15z" fill="#fff" stroke="#0d1b2a" stroke-width="1.3" stroke-linejoin="round"/></svg></span>
+              </div></div>
+            </figure>
+            <p><strong class="et-guardar">Guardar como Borrador:</strong> deja tu avance
+            guardado hasta que estés listo para enviar a jefatura.</p>
+            <p><strong class="et-enviar">Enviar Rendición:</strong> la envía a tu jefatura,
+            pasa a <strong>Pendiente de Jefatura</strong> y ya no la puedes editar, salvo que
+            te la rechacen.</p>
+          </section>
+
+          <section class="paso" data-ic="i-devolver" data-nav="Si te la devuelven">
+            <span class="marca"><svg class="ic"><use href="#i-devolver"/></svg></span>
+            <div class="orden">Paso 5</div>
+            <h3>En caso de Rechazo</h3>
+            <p>Corrige y reenvía.</p>
+            <div class="mapa-paso">
+              <div class="mapa-caja">
+                <div class="mapa" style="grid-template-columns:repeat(4,minmax(130px,1fr))">
+                  <div class="nodo nodo--rojo" data-sigue>
+                    <span class="n-ic"><svg class="ic"><use href="#i-no"/></svg></span>
+                    <span class="est s-rechazo">Rechazada</span>
+                    <span class="n-accion">Aparece como Rechazada</span>
+                  </div>
+                  <div class="nodo" data-sigue>
+                    <span class="n-ic"><svg class="ic"><use href="#i-lupa"/></svg></span>
+                    <span class="n-rol">Ver detalles</span>
+                    <span class="n-accion">Revisa los gastos rechazados</span>
+                  </div>
+                  <div class="nodo" data-sigue>
+                    <span class="n-ic"><svg class="ic"><use href="#i-recibo"/></svg></span>
+                    <span class="n-rol">Editar rendición</span>
+                    <span class="n-accion">Corriges los datos rechazados</span>
+                  </div>
+                  <div class="nodo nodo--verde">
+                    <span class="n-ic"><svg class="ic"><use href="#i-enviar"/></svg></span>
+                    <span class="n-rol">Reenvías</span>
+                    <span class="n-accion">Vuelve a tu Jefatura</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p style="margin-top:var(--espacio-24)">Vuelve directo a quien te la devolvió.</p>
+          </section>
+        </div>
+
+        <div class="cierre cierre--ayuda">
+          <div>
+            <h3>¿Aún tienes dudas?</h3>
+            <p>Contáctate con el equipo de desarrollo<br>
+            <strong>Helena.garrido@inelcom.cl</strong></p>
+          </div>
+          <img src="img/figma/inelpapu-ok.png" alt="" class="cierre-robot">
+        </div>
+      </article>
+
+      <!-- ====== JEFATURA ====== -->
+      <article class="capitulo" id="m-jefatura" hidden>
+        <header class="cap-cabecera">
+          <span class="cap-rol"><svg class="ic"><use href="#i-jefatura"/></svg> Jefatura</span>
+          <h2>Gestiona lo que gastó tu equipo</h2>
+          <p class="promesa">Dos trabajos en la misma bandeja: apruebas las rendiciones que te
+          llegan y le pides a tesorería el presupuesto con que tu equipo va a gastar.</p>
+        </header>
+
+        <div class="pasos">
+          <section class="paso" data-ic="i-lista" data-nav="Tu bandeja"
+                   data-grupo="Gestión de rendiciones">
+            <span class="marca"><svg class="ic"><use href="#i-lista"/></svg></span>
+            <div class="orden">Paso 1</div>
+            <h3>Tu bandeja de pendientes</h3>
+            <p>Abre la pestaña <strong>Pendientes Jefatura</strong>, la primera, con el número
+            de pendientes al lado. Ubica la rendición y presiona <strong>Gestionar</strong> en
+            su fila.</p>
+            <figure data-captura="Bandeja de jefatura con la pestaña Pendientes">
+              <div class="toma"><div class="marcoimg" style="--x:0.895;--y:0.485;--z:2.3">
+                <img src="img/05-bandeja-jefatura.jpg" alt="Bandeja de jefatura con la pestaña Pendientes Jefatura y botones Gestionar">
+                <span class="hot" style="--w:0.11;--h:0.06"></span>
+                <span class="puntero"><svg width="22" height="22" viewBox="0 0 20 20"><path d="M3 2l12 6.5-5.2 1.2L7.6 15z" fill="#fff" stroke="#0d1b2a" stroke-width="1.3" stroke-linejoin="round"/></svg></span>
+              </div></div>
+            </figure>
+            <div class="clave">
+              <svg class="ic"><use href="#i-clave"/></svg>
+              <p>Tu propia rendición no te aparece para aprobar. Nadie gestiona lo suyo: la
+              tuya la aprueba otra persona.</p>
+            </div>
+          </section>
+
+          <section class="paso" data-ic="i-ok" data-nav="Gestiona gastos">
+            <span class="marca"><svg class="ic"><use href="#i-ok"/></svg></span>
+            <div class="orden">Paso 2</div>
+            <h3>Gestiona gasto por gasto</h3>
+            <p>Recorre la lista de gastos de arriba abajo. En cada línea, abre el comprobante,
+            compáralo con el monto y marca el ✓ o la ✗. <strong>Confirmar Gestión</strong>
+            sigue apagado mientras quede una línea sin marcar.</p>
+            <figure data-captura="Pantalla de gestión de jefatura, sin marcar">
+              <div class="toma"><div class="marcoimg" style="--x:0.94;--y:0.5;--z:2.2">
+                <img src="img/06-gestion-jefatura.jpg" alt="Gestión de rendición con las columnas de aprobación por línea sin marcar">
+                <span class="hot" style="--y:0.57;--w:0.09;--h:0.16"></span>
+              </div></div>
+            </figure>
+            <figure data-captura="Pantalla de gestión de jefatura, todo marcado y con observación">
+              <div class="toma"><div class="marcoimg" style="--x:0.865;--y:0.86;--z:2.1">
+                <img src="img/07-gestion-jefatura-marcada.jpg" alt="Gestión de rendición con las tres líneas aprobadas y el botón activo">
+                <span class="hot" style="--w:0.21;--h:0.08"></span>
+                <span class="puntero"><svg width="22" height="22" viewBox="0 0 20 20"><path d="M3 2l12 6.5-5.2 1.2L7.6 15z" fill="#fff" stroke="#0d1b2a" stroke-width="1.3" stroke-linejoin="round"/></svg></span>
+              </div></div>
+            </figure>
+            <div class="clave alerta">
+              <svg class="ic"><use href="#i-aviso"/></svg>
+              <p><strong>No existe la aprobación parcial.</strong> Las marcas señalan qué causó
+              el rechazo, no aprueban gastos sueltos. Con una sola ✗ vuelve la rendición completa.</p>
+            </div>
+          </section>
+
+          <section class="paso" data-ic="i-enviar" data-nav="Motivo y confirmar">
+            <span class="marca"><svg class="ic"><use href="#i-enviar"/></svg></span>
+            <div class="orden">Paso 3</div>
+            <h3>Dejar el motivo y confirmar</h3>
+            <p>Escribe en <strong>Observaciones</strong> y presiona
+            <strong>Confirmar Gestión</strong>. Es lo único que la persona va a leer para
+            entender qué pasó, así que si rechazas, una línea concreta ahorra dos correos.</p>
+            <figure data-captura="Aviso de confirmación tras gestionar">
+              <div class="toma"><div class="marcoimg" style="--z:1.35">
+                <img src="img/08-confirmacion.jpg" alt="Mensaje Rendición Gestionada con el botón Aceptar">
+              </div></div>
+              <figcaption><svg class="ic"><use href="#i-clave"/></svg>
+                Al confirmar se notifica al solicitante por correo.</figcaption>
+            </figure>
+          </section>
+
+          <section class="paso" data-ic="i-personas" data-nav="Quién no ha enviado">
+            <span class="marca"><svg class="ic"><use href="#i-personas"/></svg></span>
+            <div class="orden">Paso 4</div>
+            <h3>Ver quién no ha enviado todavía</h3>
+            <p>Presiona <strong>Usuarios Pendientes</strong> para ver quién de tu equipo aún no
+            manda su rendición. El globo rojo del botón trae la cuenta del mes en curso.</p>
+            <p>Arriba está la <strong>fecha límite de envío del mes actual</strong>. Abajo,
+            despliega cada mes para ver los nombres, o búscalos por nombre. Un mes marcado
+            <strong>Envíos al día</strong> no tiene a nadie atrasado.</p>
+            <figure data-captura="Modal «Usuarios pendientes envío de Rendición»" data-real>
+              <div class="toma"><div class="marcoimg" style="--x:0.243;--y:0.216">
+                <img src="img/r6-usuarios-pendientes.png" alt="Modal Usuarios pendientes envío de Rendición con la fecha límite y los meses marcados Envíos al día">
+                <span class="hot hot--suave" style="--w:0.40;--h:0.05"></span>
+              </div></div>
+              <figcaption><svg class="ic"><use href="#i-clave"/></svg>
+                La fecha límite del mes la fija el sistema, no tú.</figcaption>
+            </figure>
+          </section>
+        </div>
+
+        <div class="tramo">
+          <h3>Solicitud de presupuesto</h3>
+          <p>Además de aprobar rendiciones, le pides a tesorería un monto para que alguien de
+          tu equipo pueda gastar este mes. Son tres pasos y viven en los botones de arriba de
+          tu bandeja.</p>
+        </div>
+
+        <div class="pasos">
+          <section class="paso" data-ic="i-personas" data-nav="Habilitar al equipo"
+                   data-grupo="Solicitud de presupuesto">
+            <span class="marca"><svg class="ic"><use href="#i-personas"/></svg></span>
+            <div class="orden">Presupuesto · Paso 1</div>
+            <h3>Habilitar a quien lo va a recibir</h3>
+            <p>Presiona <strong>Equipo</strong>. Busca a la persona por nombre o RUT y
+            enciende su interruptor <strong>Puede recibir/solicitar presupuesto</strong>.
+            Queda guardado al momento: no hay botón de confirmar.</p>
+            <div class="clave">
+              <svg class="ic"><use href="#i-clave"/></svg>
+              <p>Hazlo antes de pedir nada. Con el interruptor apagado, esa persona no
+              aparece en el selector del paso siguiente.</p>
+            </div>
+            <figure data-captura="Modal «Equipo» con el interruptor de presupuesto por persona" data-real>
+              <div class="toma"><div class="marcoimg" style="--x:0.571;--y:0.621">
+                <img src="img/r5-equipo.png" alt="Modal Equipo con la tabla de RUT, nombre e interruptor de presupuesto por persona">
+                <span class="hot" style="--w:0.07;--h:0.05"></span>
+              </div></div>
+            </figure>
+          </section>
+
+          <section class="paso" data-ic="i-pago" data-nav="Pedir presupuesto">
+            <span class="marca"><svg class="ic"><use href="#i-pago"/></svg></span>
+            <div class="orden">Presupuesto · Paso 2</div>
+            <h3>Pedir el monto a tesorería</h3>
+            <p>Presiona <strong>Solicitud de presupuesto</strong> y quédate en la primera
+            pestaña, <strong>Solicitar presupuesto</strong>. Completa los cuatro campos y
+            presiona <strong>Enviar solicitud</strong>.</p>
+            <ul class="campos campos--dos">
+              <li><b>Asignado a</b><span>Escribe el nombre de quien va a gastar y elígelo de la lista.</span></li>
+              <li><b>Mes</b><span>Viene puesto y no se edita: siempre es el mes en curso.</span></li>
+              <li><b>Monto CLP</b><span>Obligatorio. Escribe la cifra sin puntos.</span></li>
+              <li><b>Motivo</b><span>Obligatorio, hasta 2.000 caracteres. Es lo que lee tesorería para decidir, así que sé concreto.</span></li>
+            </ul>
+            <div class="clave alerta">
+              <svg class="ic"><use href="#i-aviso"/></svg>
+              <p><strong>El mes no se elige.</strong> La solicitud siempre es del mes en curso,
+              así que un presupuesto para el mes que viene se pide cuando ese mes empiece.</p>
+            </div>
+            <figure data-captura="Formulario «Solicitar presupuesto» con sus cuatro campos" data-real>
+              <div class="toma"><div class="marcoimg" style="--x:0.281;--y:0.508">
+                <img src="img/r7-presupuesto-form.png" alt="Pestaña Solicitar presupuesto con los campos Asignado a, Mes, Monto CLP y Motivo">
+                <span class="hot hot--suave" style="--w:0.43;--h:0.06"></span>
+                <span class="puntero" style="--x:0.86;--y:0.765"><svg width="22" height="22" viewBox="0 0 20 20"><path d="M3 2l12 6.5-5.2 1.2L7.6 15z" fill="#fff" stroke="#0d1b2a" stroke-width="1.3" stroke-linejoin="round"/></svg></span>
+              </div></div>
+            </figure>
+          </section>
+
+          <section class="paso" data-ic="i-lupa" data-nav="Seguimiento de solicitudes">
+            <span class="marca"><svg class="ic"><use href="#i-lupa"/></svg></span>
+            <div class="orden">Presupuesto · Paso 3</div>
+            <h3>Seguimiento de solicitudes</h3>
+            <p>Entra a la segunda pestaña, <strong>Historial Solicitudes</strong>, para ver en
+            qué quedó cada una: mes, persona, monto, motivo y estado, de a cinco por página.
+            No tienes que hacer nada más — la solicitud avanza sola cuando tesorería la
+            resuelve.</p>
+            <div class="flujo">
+              <p class="flujo-t">Estados de una solicitud</p>
+              <div class="flujo-caja">
+                <div class="flujo-p">
+                  <span class="est s-jefatura">Pendiente</span>
+                  <em>Enviada; tesorería todavía no la resuelve</em>
+                </div>
+                <svg class="ic flujo-f"><use href="#i-flecha"/></svg>
+                <div class="flujo-rama">
+                  <div class="flujo-p">
+                    <span class="est s-pagado">Aprobado</span>
+                    <em>El monto queda asignado a esa persona para el mes</em>
+                  </div>
+                  <div class="flujo-p">
+                    <span class="est s-rechazo">Rechazado</span>
+                    <em>Tesorería no aprueba el monto; no se asigna nada</em>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="clave">
+              <svg class="ic"><use href="#i-clave"/></svg>
+              <p>Tesorería también puede asignar presupuesto sin que nadie lo pida. Esas
+              aparecen en el mismo historial, con el motivo
+              «Asignación directa de Tesorería».</p>
+            </div>
+            <figure data-captura="Pestaña «Historial Solicitudes» con los estados" data-real>
+              <div class="toma"><div class="marcoimg" style="--x:0.853;--y:0.524">
+                <img src="img/r8-presupuesto-historial.png" alt="Pestaña Historial Solicitudes con mes, persona, monto, motivo y estado de cada solicitud">
+                <span class="hot" style="--w:0.11;--h:0.35"></span>
+              </div></div>
+            </figure>
+          </section>
+        </div>
+
+        <div class="cierre cierre--ayuda cierre--fin">
+          <div>
+            <h3>Fin del ciclo</h3>
+            <p>Si apruebas una rendición, pasa a tesorería, que verifica los datos bancarios y
+            paga. Si la rechazas, vuelve al rendidor con tus observaciones, y cuando la
+            corrija, vuelve a ti.</p>
+            <button class="salto" data-p="rendidor" type="button">
+              ¿También rindes tus gastos? <svg class="ic"><use href="#i-flecha"/></svg></button>
+          </div>
+          <img src="img/figma/inelpapu-ok.png" alt="" class="cierre-robot">
+        </div>
+      </article>
+
+      <!-- ====== TESORERÍA ====== -->
+      <article class="capitulo" id="m-tesoreria" hidden>
+        <header class="cap-cabecera">
+          <span class="cap-rol"><svg class="ic"><use href="#i-tesoreria"/></svg> Tesorería</span>
+          <h2>Paga lo aprobado y reparte el presupuesto</h2>
+          <p class="promesa">Dos trabajos: cierras las rendiciones que jefatura ya validó, y
+          resuelves el presupuesto que las jefaturas piden para su gente.</p>
+        </header>
+
+        <div class="pasos">
+          <section class="paso" data-ic="i-lista" data-nav="Tu bandeja"
+                   data-grupo="Gestión de rendiciones">
+            <span class="marca"><svg class="ic"><use href="#i-lista"/></svg></span>
+            <div class="orden">Paso 1</div>
+            <h3>Tu bandeja</h3>
+            <p>Abre la pestaña <strong>Pendientes Tesorería</strong>: ahí llega todo lo que
+            jefatura ya aprobó y espera pago. La flecha al comienzo de cada fila despliega sus
+            gastos sin salir de la lista; <strong>Gestionar</strong> abre la rendición para
+            trabajarla.</p>
+            <figure data-captura="Fila desplegada mostrando los gastos del mes">
+              <div class="toma"><div class="marcoimg" style="--x:0.32;--y:0.104;--z:2.4">
+                <img src="img/03-fila-expandida.jpg" alt="Fila de rendición desplegada con la lista de gastos y su paginación">
+                <span class="hot" style="--x:0.215;--y:0.104;--w:0.05;--h:0.07"></span>
+              </div></div>
+            </figure>
+          </section>
+
+          <section class="paso" data-ic="i-pago" data-nav="Datos de pago">
+            <span class="marca"><svg class="ic"><use href="#i-pago"/></svg></span>
+            <div class="orden">Paso 2</div>
+            <h3>Verificar los datos de pago</h3>
+            <p>Al abrir <strong>Gestionar</strong>, lo primero que ves es el
+            <strong>resumen financiero del período</strong>. Léelo antes de decidir.</p>
+            <p><strong>Presupuesto</strong> es lo que esa persona tiene asignado para el mes
+            —la suma de todas sus asignaciones— y <strong>Diferencia</strong> es lo que queda
+            por pagarle.</p>
+            <figure data-captura="Gestión de rendición por Tesorería, pantalla completa" data-real>
+              <div class="toma"><div class="marcoimg">
+                <img src="img/t1-gestion-rendicion.png" alt="Gestión de rendición por Tesorería con el resumen financiero, la cuenta bancaria, el detalle de compras y las observaciones">
+              </div></div>
+            </figure>
+            <p>Más abajo, en <strong>Datos del solicitante y cuenta bancaria</strong>, tienes
+            la cuenta del usuario, que puedes modificar de ser necesario. Para esto, completa
+            <strong>RUT titular</strong>, <strong>N° de cuenta</strong>, <strong>Banco</strong>
+            y <strong>Tipo de cuenta</strong>, y presiona <strong>Guardar cuenta</strong>.</p>
+            <div class="clave">
+              <svg class="ic"><use href="#i-clave"/></svg>
+              <p>Si <strong>Presupuesto</strong> marca $0 y la Diferencia sale en rojo, es
+              porque a esa persona no se le asignó nada ese mes: se le debe el total. No es un
+              error.</p>
+            </div>
+          </section>
+
+          <section class="paso" data-ic="i-ok" data-nav="Decidir cada gasto">
+            <span class="marca"><svg class="ic"><use href="#i-ok"/></svg></span>
+            <div class="orden">Paso 3</div>
+            <h3>Decidir gasto por gasto</h3>
+            <p>Baja a <strong>Detalle de compras</strong>. En la última columna,
+            <strong>Gestión</strong>, cada gasto tiene un ✓ y una ✗: compara el monto con su
+            comprobante —el ícono de la columna Adjunto lo abre— y marca uno u otro. Al
+            marcarlo aparece la señal junto al proveedor.</p>
+            <p>Escribe después el motivo en <strong>Observaciones de Tesorería</strong> y
+            presiona <strong>Guardar decisiones</strong>. Ese botón está apagado hasta que
+            marques al menos un gasto.</p>
+            <figure data-captura="Detalle de compras con la columna Gestión y Guardar decisiones" data-real>
+              <div class="toma"><div class="marcoimg">
+                <img src="img/t2-detalle-compras.png" alt="Detalle de compras con la columna Gestión, las observaciones de tesorería y el botón Guardar decisiones">
+              </div></div>
+            </figure>
+            <p>Si rechazas, la rendición vuelve como
+            <span class="est s-rechazo">Rechazado Tesorería</span> y, cuando se corrija, llega
+            directo a ti.</p>
+          </section>
+
+          <section class="paso" data-ic="i-lupa" data-nav="Las que objeta auditoría">
+            <span class="marca"><svg class="ic"><use href="#i-lupa"/></svg></span>
+            <div class="orden">Paso 4</div>
+            <h3>Las que auditoría objeta</h3>
+            <p>Auditoría ve todo lo que tú gestionaste —lo aprobado y lo rechazado— y puede
+            objetar cualquiera de esas rendiciones. Cuando pasa,
+            <strong>el aviso te llega a ti</strong>, con el motivo que escribieron.</p>
+            <p>El sistema no reabre nada ni devuelve la rendición: de ahí en adelante se
+            coordina en persona con auditoría. Pasa poco, pero cuando pasa, la pelota
+            queda de tu lado.</p>
+          </section>
+        </div>
+
+        <div class="tramo">
+          <h3>Gestión de presupuesto</h3>
+          <p>Las jefaturas piden presupuesto para su gente; tú lo apruebas, lo rechazas o lo
+          asignas por tu cuenta. Todo parte del mismo botón, arriba de tu bandeja:
+          <strong>Gestión de presupuesto</strong>, con el número de solicitudes sin resolver
+          en rojo.</p>
+        </div>
+
+        <div class="pasos">
+          <section class="paso" data-ic="i-personas" data-nav="Resolver solicitudes"
+                   data-grupo="Gestión de presupuesto">
+            <span class="marca"><svg class="ic"><use href="#i-personas"/></svg></span>
+            <div class="orden">Presupuesto · Paso 1</div>
+            <h3>Resolver lo que te piden</h3>
+            <p>Entra a la pestaña <strong>Solicitudes</strong>. Cada fila trae beneficiario,
+            quién la pidió, área, mes, monto y motivo. Presiona <strong>Gestionar</strong> en
+            la que vas a resolver.</p>
+            <p>Revisa el motivo, adjunta el <strong>comprobante de transferencia</strong>
+            —PDF, JPG o PNG, hasta 10 MB— y presiona <strong>Aprobar</strong> o
+            <strong>Rechazar</strong>.</p>
+            <figure data-captura="Pestaña «Solicitudes» con las peticiones sin resolver" data-real>
+              <div class="toma"><div class="marcoimg" style="--x:0.735;--y:0.487">
+                <img src="img/r10-solicitudes.png" alt="Pestaña Solicitudes con beneficiario, quién la pidió, área, mes, monto, motivo y el botón Gestionar">
+                <span class="hot" style="--w:0.14;--h:0.075"></span>
+              </div></div>
+            </figure>
+            <figure data-captura="Una solicitud abierta, con Aprobar y Rechazar" data-real>
+              <div class="toma"><div class="marcoimg" style="--x:0.855;--y:0.776">
+                <img src="img/r11-solicitud-gestionar.png" alt="Solicitud de presupuesto abierta con su estado Pendiente, el comprobante de transferencia y los botones Rechazar y Aprobar">
+                <span class="hot" style="--w:0.25;--h:0.07"></span>
+                <span class="puntero" style="--x:0.909;--y:0.775"><svg width="22" height="22" viewBox="0 0 20 20"><path d="M3 2l12 6.5-5.2 1.2L7.6 15z" fill="#fff" stroke="#0d1b2a" stroke-width="1.3" stroke-linejoin="round"/></svg></span>
+              </div></div>
+              <figcaption><svg class="ic"><use href="#i-clave"/></svg>
+                El comprobante se adjunta antes de decidir.</figcaption>
+            </figure>
+            <div class="clave">
+              <svg class="ic"><use href="#i-clave"/></svg>
+              <p>Mientras no decidas, la solicitud le aparece en
+              <span class="est s-jefatura">Pendiente</span> a la jefatura que la pidió.</p>
+            </div>
+          </section>
+
+          <section class="paso" data-ic="i-pago" data-nav="Asignar directo">
+            <span class="marca"><svg class="ic"><use href="#i-pago"/></svg></span>
+            <div class="orden">Presupuesto · Paso 2</div>
+            <h3>Asignar sin que te lo pidan</h3>
+            <p>Cuando quieras entregar un monto sin que nadie lo haya pedido, usa la pestaña
+            <strong>Asignar presupuesto</strong>. Completa el formulario y presiona
+            <strong>Asignar presupuesto</strong>; queda disponible de inmediato.</p>
+            <ul class="campos campos--dos">
+              <li><b>Usuario</b><span>Busca por nombre a cualquier persona de la empresa.</span></li>
+              <li><b>Mes</b><span>Elige el mes en curso o uno posterior. No puedes asignar hacia atrás.</span></li>
+              <li><b>Monto CLP</b><span>Obligatorio. Escribe la cifra sin puntos.</span></li>
+              <li><b>Observación</b><span>Opcional, pero es lo que explica el movimiento después.</span></li>
+              <li><b>Comprobante de transferencia</b><span>PDF, JPG o PNG, hasta 10 MB.</span></li>
+            </ul>
+            <figure data-captura="Pestaña «Asignar presupuesto» de tesorería" data-real>
+              <div class="toma"><div class="marcoimg" style="--x:0.499;--y:0.463">
+                <img src="img/r9-asignar-presupuesto.png" alt="Pestaña Asignar presupuesto con Usuario, Mes, Monto CLP, Observación y Comprobante de transferencia">
+                <span class="hot hot--suave" style="--w:0.28;--h:0.075"></span>
+              </div></div>
+              <figcaption><svg class="ic"><use href="#i-clave"/></svg>
+                Acá el mes sí se elige.</figcaption>
+            </figure>
+            <div class="clave">
+              <svg class="ic"><use href="#i-clave"/></svg>
+              <p>No hace falta avisarle a la jefatura: la asignación le aparece en su propio
+              historial con el motivo «Asignación directa de Tesorería».</p>
+            </div>
+          </section>
+
+          <section class="paso" data-ic="i-lupa" data-nav="Historial y cambios">
+            <span class="marca"><svg class="ic"><use href="#i-lupa"/></svg></span>
+            <div class="orden">Presupuesto · Paso 3</div>
+            <h3>Buscar y corregir lo ya gestionado</h3>
+            <p>Entra a <strong>Historial solicitudes</strong>: ahí queda todo lo que ya
+            decidiste. Para encontrar un presupuesto asignado, escribe en el buscador que hay
+            bajo cada columna o filtra por estado.</p>
+            <div class="flujo">
+              <p class="flujo-t">Lo que puede pasar con una solicitud de presupuesto</p>
+              <div class="flujo-caja">
+                <div class="flujo-p">
+                  <span class="est s-jefatura">Pendiente</span>
+                  <em>Está en tu pestaña Solicitudes, esperando</em>
+                </div>
+                <svg class="ic flujo-f"><use href="#i-flecha"/></svg>
+                <div class="flujo-rama">
+                  <div class="flujo-p">
+                    <span class="est s-pagado">Aprobado</span>
+                    <em>El monto queda asignado y pasa al historial</em>
+                  </div>
+                  <div class="flujo-p">
+                    <span class="est s-rechazo">Rechazado</span>
+                    <em>No se asigna nada; también pasa al historial</em>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <figure data-captura="Pestaña «Historial solicitudes» con sus filtros por columna" data-real>
+              <div class="toma"><div class="marcoimg">
+                <img src="img/t3-historial-presupuesto.png" alt="Historial de solicitudes con un buscador bajo cada columna y el botón Modificar por fila">
+                <span class="puntero" style="--x:0.917;--y:0.754"><svg width="22" height="22" viewBox="0 0 20 20"><path d="M3 2l12 6.5-5.2 1.2L7.6 15z" fill="#fff" stroke="#0d1b2a" stroke-width="1.3" stroke-linejoin="round"/></svg></span>
+              </div></div>
+            </figure>
+            <p>Para corregir un monto, presiona <strong>Modificar</strong> en esa fila.
+            Verás el monto actual; escribe el <strong>nuevo monto</strong> y el
+            <strong>motivo del cambio</strong>, sube otro comprobante si corresponde y
+            presiona <strong>Guardar modificación</strong>. Si no subes ninguno, se conserva
+            el que ya estaba.</p>
+            <div class="clave alerta">
+              <svg class="ic"><use href="#i-aviso"/></svg>
+              <p><strong>Se puede modificar la asignación del mes de una persona.</strong>
+              Modificar reemplaza esa asignación; las otras del mes siguen en pie. Su
+              presupuesto del mes es la suma de todas.</p>
+            </div>
+            <figure data-captura="Pantalla «Modificar presupuesto aprobado»" data-real>
+              <div class="toma"><div class="marcoimg">
+                <img src="img/t4-modificar-presupuesto.png" alt="Modificar presupuesto aprobado con el monto actual, el nuevo monto, el motivo del cambio y el comprobante">
+              </div></div>
+            </figure>
+          </section>
+        </div>
+
+        <div class="cierre cierre--ayuda cierre--fin">
+          <div>
+            <h3>Fin del ciclo</h3>
+            <p>Al aprobar, la rendición queda pagada y el recorrido termina. Solo auditoría
+            puede reabrirla, y en ese caso vuelve a tu bandeja marcada para revisión.</p>
+            <button class="salto" data-p="rendidor" type="button">
+              ¿También rindes tus gastos? <svg class="ic"><use href="#i-flecha"/></svg></button>
+          </div>
+          <img src="img/figma/inelpapu-ok.png" alt="" class="cierre-robot">
+        </div>
+      </article>
+
+      <!-- ====== AUDITORÍA ====== -->
+      <article class="capitulo" id="m-auditoria" hidden>
+        <header class="cap-cabecera">
+          <span class="cap-rol"><svg class="ic"><use href="#i-auditoria"/></svg> Auditoría</span>
+          <h2>Una segunda mirada a lo que ya se cerró</h2>
+          <p class="promesa">Revisas todo lo que tesorería ya gestionó, lo haya aprobado o
+          rechazado. Si algo no cuadra, lo objetas con un motivo y tesorería queda avisada
+          para resolverlo contigo.</p>
+        </header>
+
+        <div class="mapa-paso" style="margin:0 0 var(--espacio-48)">
+          <p class="mapa-rotulo">Dónde entras tú</p>
+          <div class="mapa-caja">
+            <div class="mapa" style="grid-template-columns:repeat(4,minmax(130px,1fr))">
+              <div class="nodo nodo--gris" data-sigue>
+                <span class="n-ic"><svg class="ic"><use href="#i-ok"/></svg></span>
+                <span class="n-rol">Tesorería</span>
+                <span class="n-accion">Aprueba o rechaza la rendición</span>
+              </div>
+              <div class="nodo nodo--cian" data-sigue>
+                <span class="n-ic"><svg class="ic"><use href="#i-auditoria"/></svg></span>
+                <span class="n-rol">Tú</span>
+                <span class="n-accion">La objetas con un motivo</span>
+              </div>
+              <div class="nodo nodo--ambar" data-sigue>
+                <span class="n-ic"><svg class="ic"><use href="#i-pago"/></svg></span>
+                <span class="n-rol">Tesorería</span>
+                <span class="n-accion">Queda avisada de tu objeción</span>
+              </div>
+              <div class="nodo nodo--gris">
+                <span class="n-ic"><svg class="ic"><use href="#i-personas"/></svg></span>
+                <span class="n-rol">Fuera del sistema</span>
+                <span class="n-accion">Si hace falta, se resuelve en persona</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pasos">
+          <section class="paso" data-ic="i-lista" data-nav="Tu bandeja">
+            <span class="marca"><svg class="ic"><use href="#i-lista"/></svg></span>
+            <div class="orden">Paso 1</div>
+            <h3>Lo que puedes revisar</h3>
+            <p>Al entrar aterrizas en tu bandeja de trabajo: <strong>todas las rendiciones que
+            tesorería ya gestionó</strong>, tanto las que aprobó como las que rechazó. La
+            columna Estado te dice cuál es cuál, y la flecha al comienzo de cada fila despliega
+            sus gastos sin salir de la lista.</p>
+            <p>Las otras dos pestañas son de consulta: <strong>Historial Rendiciones</strong>
+            y <strong>Mis Rendiciones</strong>, que son las tuyas propias.</p>
+            <figure data-captura="Bandeja de auditoría con lo gestionado por tesorería" data-real>
+              <div class="toma"><div class="marcoimg" style="--x:0.907;--y:0.685">
+                <img src="img/a1-bandeja.png" alt="Bandeja de auditoría con las rendiciones gestionadas por tesorería y su estado">
+                <span class="hot hot--suave" style="--w:0.13;--h:0.5"></span>
+              </div></div>
+              <figcaption><svg class="ic"><use href="#i-clave"/></svg>
+                La columna Estado dice qué hizo tesorería con cada una.</figcaption>
+            </figure>
+          </section>
+
+          <section class="paso" data-ic="i-lupa" data-nav="Abrir la rendición">
+            <span class="marca"><svg class="ic"><use href="#i-lupa"/></svg></span>
+            <div class="orden">Paso 2</div>
+            <h3>Abrir la que quieres mirar</h3>
+            <p>Presiona el menú de tres puntos al final de la fila. Trae dos opciones:
+            <strong>Ver detalles</strong>, para revisarla sin tocar nada, y
+            <strong>Objetar rendición</strong>, que abre la misma pantalla con el formulario
+            de objeción arriba.</p>
+            <figure data-captura="Menú de tres puntos de una fila, con «Objetar rendición»" data-real>
+              <div class="toma"><div class="marcoimg" style="--x:0.877;--y:0.798">
+                <img src="img/a2-menu.png" alt="Fila de rendición con el menú de tres puntos abierto en Ver detalles y Objetar rendición">
+                <span class="hot" style="--w:0.13;--h:0.2"></span>
+              </div></div>
+            </figure>
+            <p>En el detalle tienes el <strong>resumen financiero</strong> —Total utilizado,
+            Presupuesto, Total a rendir y Diferencia— y el <strong>detalle de compras</strong>
+            con el adjunto de cada gasto. Ahí decides si vale la pena objetar.</p>
+          </section>
+
+          <section class="paso" data-ic="i-enviar" data-nav="Objetar">
+            <span class="marca"><svg class="ic"><use href="#i-enviar"/></svg></span>
+            <div class="orden">Paso 3</div>
+            <h3>Escribir el motivo y objetar</h3>
+            <p>Arriba del detalle hay un recuadro ámbar: <strong>Objetar rendición
+            aprobada</strong>. Escribe en <strong>Motivo de la objeción</strong> —es
+            obligatorio, hasta 10.000 caracteres— y presiona
+            <strong>Objetar rendición</strong>.</p>
+            <div class="clave alerta">
+              <svg class="ic"><use href="#i-aviso"/></svg>
+              <p><strong>Objetas la rendición completa, no gastos sueltos.</strong> Por
+              ahora la objeción solo le avisa a tesorería; no reabre el circuito ni devuelve
+              nada automáticamente. Tu motivo es lo que van a leer para entender el reparo,
+              así que escríbelo claro.</p>
+            </div>
+            <figure data-captura="Recuadro «Objetar rendición aprobada» en el detalle" data-real>
+              <div class="toma"><div class="marcoimg" style="--x:0.5;--y:0.434">
+                <img src="img/a3-objetar.png" alt="Detalle de rendición con el recuadro Objetar rendición aprobada, el resumen financiero y el detalle de compras">
+                <span class="hot hot--suave" style="--w:0.96;--h:0.29"></span>
+                <span class="puntero" style="--x:0.104;--y:0.456"><svg width="22" height="22" viewBox="0 0 20 20"><path d="M3 2l12 6.5-5.2 1.2L7.6 15z" fill="#fff" stroke="#0d1b2a" stroke-width="1.3" stroke-linejoin="round"/></svg></span>
+              </div></div>
+            </figure>
+          </section>
+        </div>
+
+        <div class="cierre cierre--ayuda cierre--fin">
+          <div>
+            <h3>Tesorería toma el caso</h3>
+            <p>Tu objeción queda registrada con el motivo y tesorería queda avisada. De ahí en
+            adelante se coordina directamente con ellos: si hay que corregir algo, se gestiona
+            en persona, fuera del sistema. Es un camino poco frecuente.</p>
+            <button class="salto" data-p="rendidor" type="button">
+              ¿También rindes tus gastos? <svg class="ic"><use href="#i-flecha"/></svg></button>
+          </div>
+          <img src="img/figma/inelpapu-ok.png" alt="" class="cierre-robot">
+        </div>
+      </article>
+
+      <!-- ====== MANTENCIÓN ====== -->
+      <article class="capitulo" id="m-mantencion" hidden>
+        <header class="cap-cabecera">
+          <span class="cap-rol"><svg class="ic"><use href="#i-herramienta"/></svg> Mantención</span>
+          <h2>Reemplazo de capturas</h2>
+          <p class="promesa">Para quien mantiene el manual, no para quien lo lee.</p>
+        </header>
+
+        <div class="pasos">
+          <section class="paso" data-ic="i-imagen" data-nav="Reemplazar">
+            <span class="marca"><svg class="ic"><use href="#i-imagen"/></svg></span>
+            <h3>Cambiar una imagen</h3>
+            <p>Las que empiezan con <code>r</code> ya son del sistema real; el resto salen
+            del prototipo de diseño y están por reemplazar. El inventario de abajo dice cuál
+            es cuál. Para reemplazar una: toma la captura, nómbrala igual que la anterior y
+            déjala en <code>img/</code> encima. No hay que tocar el HTML.</p>
+            <p>Una misma imagen puede aparecer en varios recorridos: se reemplaza una vez y se
+            actualiza en todos.</p>
+          </section>
+
+          <section class="paso" data-ic="i-herramienta" data-nav="Ajustar realces">
+            <span class="marca"><svg class="ic"><use href="#i-herramienta"/></svg></span>
+            <h3>Si un realce queda corrido</h3>
+            <p>Presiona <strong>A</strong> y haz clic sobre el punto correcto de la imagen: te
+            copia las coordenadas para pegar en el <code>style</code> de ese
+            <code>&lt;span class="hot"&gt;</code>.</p>
+          </section>
+
+          <section class="paso" data-ic="i-lista" data-nav="Inventario">
+            <span class="marca"><svg class="ic"><use href="#i-lista"/></svg></span>
+            <h3>Inventario</h3>
+            <div class="tabla-caja">
+              <table id="tabla-capturas">
+                <thead><tr><th>Archivo</th><th>Qué muestra</th><th>Aparece en</th><th>Estado</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </article>
+
+    </main>
+  </div>
+</div>
+
+<div class="ajuste-aviso" id="aviso-ajuste">
+  <strong>Modo ajuste</strong><br>
+  Haz clic sobre una captura para copiar las coordenadas.<br>
+  Presiona <strong>A</strong> para salir.
+</div>
+
+<script>
+const PERFILES = {
+  rendidor:{n:'Rendidor', i:'i-rendidor'}, jefatura:{n:'Jefatura', i:'i-jefatura'},
+  tesoreria:{n:'Tesorería', i:'i-tesoreria'}, auditoria:{n:'Auditoría', i:'i-auditoria'},
+  mantencion:{n:'Mantención', i:'i-herramienta'}
+};
+const CLAVE = 'faci-manual-perfil';
+let obsIndice = null, obsPasos = null;
+
+function elegir(p, guardar){
+  const def = PERFILES[p];
+  if (!def) return volver();
+  document.body.dataset.perfil = p;
+  document.querySelectorAll('.capitulo').forEach(c => c.hidden = (c.id !== 'm-' + p));
+  document.getElementById('barra-rol').innerHTML =
+    '<svg class="ic"><use href="#' + def.i + '"/></svg>' + def.n;
+  if (guardar !== false) { try { localStorage.setItem(CLAVE, p); } catch(e){} }
+  if (location.hash !== '#' + p) history.replaceState(null, '', '#' + p);
+  armarIndice(p);
+  revelarPasos(p);
+  scrollTo({ top: 0, behavior: 'instant' });
+}
+
+function volver(){
+  delete document.body.dataset.perfil;
+  document.querySelectorAll('.capitulo').forEach(c => c.hidden = true);
+  try { localStorage.removeItem(CLAVE); } catch(e){}
+  history.replaceState(null, '', location.pathname + location.search);
+  obsIndice?.disconnect(); obsPasos?.disconnect();
+  document.getElementById('progreso').style.width = '0';
+  scrollTo({ top: 0, behavior: 'instant' });
+}
+
+function armarIndice(p){
+  const nav = document.getElementById('indice');
+  const cap = document.getElementById('m-' + p);
+  nav.innerHTML = '';
+  cap.querySelectorAll('.paso').forEach((paso, i) => {
+    paso.id = p + '-' + (i + 1);
+    if (paso.dataset.grupo){
+      const h = document.createElement('p');
+      h.className = 'indice-grupo';
+      h.textContent = paso.dataset.grupo;
+      nav.appendChild(h);
+    }
+    const a = document.createElement('a');
+    a.href = '#' + paso.id;
+    a.innerHTML = '<svg class="ic"><use href="#' + (paso.dataset.ic || 'i-lista') + '"/></svg>'
+      + (paso.dataset.nav || paso.querySelector('h3').textContent);
+    nav.appendChild(a);
+  });
+  obsIndice?.disconnect();
+  const enlaces = [...nav.querySelectorAll('a')];
+  const mapa = new Map(enlaces.map(a => [a.getAttribute('href').slice(1), a]));
+  obsIndice = new IntersectionObserver(es => {
+    es.forEach(e => {
+      if (!e.isIntersecting) return;
+      enlaces.forEach(a => a.classList.remove('activo'));
+      mapa.get(e.target.id)?.classList.add('activo');
+    });
+  }, { rootMargin: '-15% 0px -70% 0px' });
+  cap.querySelectorAll('.paso').forEach(n => obsIndice.observe(n));
+}
+
+/* Los pasos aparecen al entrar en pantalla */
+function revelarPasos(p){
+  obsPasos?.disconnect();
+  const pasos = document.querySelectorAll('#m-' + p + ' .paso');
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches){
+    pasos.forEach(s => s.classList.add('visible'));
+    return;
+  }
+  obsPasos = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  pasos.forEach(s => { s.classList.remove('visible'); obsPasos.observe(s); });
+}
+
+/* Barra de avance de lectura */
+addEventListener('scroll', () => {
+  if (!document.body.dataset.perfil) return;
+  const alto = document.documentElement.scrollHeight - innerHeight;
+  const pct = alto > 0 ? Math.min(100, (scrollY / alto) * 100) : 0;
+  document.getElementById('progreso').style.width = pct + '%';
+}, { passive: true });
+
+document.querySelectorAll('[data-p]').forEach(b =>
+  b.addEventListener('click', () => elegir(b.dataset.p)));
+document.getElementById('btn-volver').addEventListener('click', volver);
+
+(function(){
+  const h = location.hash.slice(1);
+  if (PERFILES[h]) return elegir(h);
+  let g = null;
+  try { g = localStorage.getItem(CLAVE); } catch(e){}
+  if (PERFILES[g]) elegir(g, false);
+})();
+
+/* Inventario de capturas */
+(function(){
+  const cuerpo = document.querySelector('#tabla-capturas tbody');
+  if (!cuerpo) return;
+  const mapa = new Map();
+  document.querySelectorAll('[data-captura]').forEach(nodo => {
+    const img = nodo.querySelector('img');
+    const clave = img ? img.getAttribute('src').replace('img/','') : 'falta:' + nodo.dataset.captura;
+    const id = (nodo.closest('.capitulo')?.id || '').replace('m-','');
+    const perfil = PERFILES[id]?.n || '';
+    if (mapa.has(clave)){
+      const d = mapa.get(clave);
+      if (perfil && !d.perfiles.includes(perfil)) d.perfiles.push(perfil);
+      return;
+    }
+    mapa.set(clave, { archivo: img ? clave : '— por crear —', falta: !img,
+      real: nodo.hasAttribute('data-real'),
+      texto: nodo.dataset.captura, perfiles: perfil ? [perfil] : [] });
+  });
+  [...mapa.values()]
+    .sort((a,b) => Number(b.falta) - Number(a.falta) || a.archivo.localeCompare(b.archivo))
+    .forEach(d => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = '<td><code>' + d.archivo + '</code></td><td>' + d.texto + '</td><td>'
+        + (d.perfiles.join(', ') || '—') + '</td><td>'
+        + (d.falta ? '<strong style="color:#b06a06">Falta capturar</strong>'
+           : d.real ? 'Real — al día'
+                    : 'Prototipo — reemplazar') + '</td>';
+      cuerpo.appendChild(tr);
+    });
+})();
+
+/* El marco adopta la proporción de su captura: al reemplazar una imagen de
+   otro tamaño, el encuadre se recalcula solo. */
+(function(){
+  const encuadrar = img => {
+    const toma = img.closest('.toma');
+    if (toma && img.naturalWidth) toma.style.aspectRatio = img.naturalWidth + '/' + img.naturalHeight;
+  };
+  document.querySelectorAll('.toma img').forEach(img => {
+    img.complete ? encuadrar(img) : img.addEventListener('load', () => encuadrar(img), { once:true });
+  });
+})();
+
+/* Modo ajuste */
+(function(){
+  const aviso = document.getElementById('aviso-ajuste');
+  addEventListener('keydown', e => {
+    if ((e.key === 'a' || e.key === 'A') && !/input|textarea/i.test(e.target.tagName))
+      document.body.classList.toggle('ajustando');
+  });
+  addEventListener('click', e => {
+    if (!document.body.classList.contains('ajustando')) return;
+    const m = e.target.closest('.marcoimg');
+    if (!m) return;
+    const r = m.getBoundingClientRect();
+    const t = '--x:' + ((e.clientX - r.left) / r.width).toFixed(3)
+            + ';--y:' + ((e.clientY - r.top) / r.height).toFixed(3);
+    aviso.innerHTML = '<strong>Coordenadas</strong><br><code style="color:#cefdff;background:none">'
+      + t + '</code><br>Copiadas al portapapeles.';
+    navigator.clipboard?.writeText(t).catch(()=>{});
+  });
+})();
+</script>
+</body>
+</html>
